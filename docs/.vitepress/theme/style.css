@@ -613,6 +613,9 @@ html {
   display: inline-block;
   width: 240px;
 }
+.brand-seal.sun img {
+  width: 280px; /* the sun makes it nearly round: a little wider to keep the snake the same size */
+}
 /* Light/dark image pairs (logo versions) */
 .only-dark,
 .dark .only-light {
