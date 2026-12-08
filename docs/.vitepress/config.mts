@@ -78,10 +78,6 @@ export default defineConfig({
       { text: 'Notes', link: '/notes' }
     ],
 
-    footer: {
-      copyright: `Copyright © ${new Date().getFullYear()} Bingran Li`
-    },
-
     lastUpdated: {
       text: 'Updated at',
       formatOptions: {

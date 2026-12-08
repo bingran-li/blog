@@ -23,29 +23,35 @@
   font-family: var(--font-sans);
 }
 
-/* Site name in the nav: same serif and blue as the homepage name */
-/* Golden infinity snake next to the site title (brand/make_assets.py) */
-.VPNavBarTitle .logo {
-  height: 24px;
-  width: auto;
-  margin-right: 10px;
+/* Wordmark: the name in a rounded geometric sans (as Sakana AI's), the golden snake after it */
+:root {
+  --font-wordmark: 'Quicksand Variable', 'Quicksand', var(--font-sans);
 }
 
 .VPNavBarTitle .title {
-  font-family: var(--font-serif);
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--font-wordmark);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
   color: var(--heading);
+}
+
+.VPNavBarTitle .logo {
+  order: 2;
+  height: 22px;
+  width: auto;
+  margin: 0 0 0 10px;
 }
 
 /**
  * Colors: warm paper and near-black ink. Prussian blue for headings and links,
- * ochre for a few marks only (Chinese name, own name in author lists, heading bars).
+ * gold (the logo's colour) for a few marks only: Chinese name, own name in author
+ * lists, heading bars. --gold-text is a darker gold that keeps small text readable.
  * -------------------------------------------------------------------------- */
 
 :root {
-  --ochre: #B8692A;
+  --gold: #A8832F;
+  --gold-text: #8F6E22;
   --heading: #003153;
 
   --vp-c-bg: #FCFBF8;
@@ -85,7 +91,8 @@
 }
 
 .dark {
-  --ochre: #E0954F;
+  --gold: #D9B35A;
+  --gold-text: #D9B35A;
   --heading: #A9CBE8;
 
   --vp-c-bg: #151514;
@@ -483,7 +490,7 @@
   }
 }
 
-/* Prussian-blue headings, ochre accents (used sparingly) */
+/* Prussian-blue headings, gold accents (used sparingly) */
 .academic-profile h1,
 .academic-profile h2 {
   color: var(--heading);
@@ -494,16 +501,18 @@
   width: 1.6rem;
   height: 2px;
   margin-top: 6px;
-  background: var(--ochre);
+  background: var(--gold);
 }
-.academic-profile .cjk-name,
+.academic-profile .cjk-name {
+  color: var(--gold);
+}
 .pub-authors strong {
-  color: var(--ochre);
+  color: var(--gold-text);
 }
 
 /**
  * Same typography and color use on every page (notes, inspiration, publications) as on the homepage:
- * Prussian-blue headings, an ochre bar under h2, links colored but not underlined until hover.
+ * Prussian-blue headings, a gold bar under h2, links colored but not underlined until hover.
  * -------------------------------------------------------------------------- */
 
 .vp-doc h1,
@@ -534,7 +543,7 @@
   width: 1.6rem;
   height: 2px;
   margin-top: 6px;
-  background: var(--ochre);
+  background: var(--gold);
 }
 
 /* When the page title is generated from the file name, the note's own '# ...' lines are really
@@ -565,12 +574,12 @@
 :root {
   --vp-custom-block-warning-border: transparent;
   --vp-custom-block-warning-text: var(--vp-c-text-1);
-  --vp-custom-block-warning-bg: rgba(184, 105, 42, 0.08);
-  --vp-custom-block-warning-code-bg: rgba(184, 105, 42, 0.12);
+  --vp-custom-block-warning-bg: rgba(168, 131, 47, 0.09);
+  --vp-custom-block-warning-code-bg: rgba(168, 131, 47, 0.13);
 }
 .dark {
-  --vp-custom-block-warning-bg: rgba(224, 149, 79, 0.1);
-  --vp-custom-block-warning-code-bg: rgba(224, 149, 79, 0.14);
+  --vp-custom-block-warning-bg: rgba(217, 179, 90, 0.1);
+  --vp-custom-block-warning-code-bg: rgba(217, 179, 90, 0.14);
 }
 
 .vp-doc h1 + .pub-card {
@@ -607,12 +616,13 @@ html {
   display: inline-block;
   width: 240px;
 }
-.brand-seal .only-dark,
-.dark .brand-seal .only-light {
-  display: none;
+/* Light/dark image pairs (logo versions) */
+.only-dark,
+.dark .only-light {
+  display: none !important;
 }
-.dark .brand-seal .only-dark {
-  display: inline-block;
+.dark .only-dark {
+  display: inline-block !important;
 }
 .brand-seal figcaption {
   margin-top: 14px;
@@ -620,4 +630,39 @@ html {
   font-size: 13px;
   line-height: 1.7;
   color: var(--vp-c-text-3);
+}
+
+/**
+ * The snake as a typographic mark, drawn with a mask so it takes the current gold.
+ * -------------------------------------------------------------------------- */
+
+/* End-of-article mark on notes (like a magazine's ∎) */
+.Layout:not(.academic-page) .vp-doc > div::after {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 17px;
+  margin: 56px auto 0;
+  background: var(--gold);
+  -webkit-mask: url('./assets/snake-mark.svg') center / contain no-repeat;
+  mask: url('./assets/snake-mark.svg') center / contain no-repeat;
+}
+
+/* Section break: the snake as a fleuron instead of a rule */
+.vp-doc hr {
+  height: 13px;
+  margin: 40px auto;
+  border: none;
+  background: var(--gold);
+  opacity: 0.85;
+  -webkit-mask: url('./assets/snake-mark.svg') center / contain no-repeat;
+  mask: url('./assets/snake-mark.svg') center / contain no-repeat;
+}
+
+/* Reusable inline snake (footer wordmark) */
+.snake-mark {
+  display: inline-block;
+  background: var(--gold);
+  -webkit-mask: url('./assets/snake-mark.svg') center / contain no-repeat;
+  mask: url('./assets/snake-mark.svg') center / contain no-repeat;
 }
