@@ -286,6 +286,50 @@
 :root .academic-profile h2::after { background: #C9A227; }
 .dark .academic-profile h2::after { background: #E8C87A; }
 
+/* Education and experience */
+.experience-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.experience-item:last-child {
+  border-bottom: none;
+}
+
+.experience-emblem {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  object-fit: contain;
+}
+
+.experience-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.experience-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  line-height: 1.45;
+}
+
+.experience-heading span {
+  flex: none;
+  font-size: 0.88rem;
+  color: var(--vp-c-text-2);
+}
+
+.experience-details p {
+  margin: 5px 0 0;
+  color: var(--vp-c-text-2);
+}
+
 /* Publication Cards */
 .pub-card {
   display: flex;
@@ -440,6 +484,11 @@
 
   .profile-links {
     justify-content: center;
+  }
+
+  .experience-heading {
+    flex-direction: column;
+    gap: 2px;
   }
 
   .pub-card {

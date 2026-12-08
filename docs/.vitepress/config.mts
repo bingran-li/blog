@@ -16,14 +16,14 @@ const customElements = [
 export default defineConfig({
   lang: 'en-US',
   title: "Academic Homepage",
-  description: "Bingran Li is an undergraduate student in Mathematics at CUHK-Shenzhen, working on optimization theory, Adam convergence, and mathematical foundations of machine learning.",
+  description: "Bingran Li is a Ph.D. student in Operations Research at Cornell University, working on optimization theory and mathematical foundations of machine learning.",
   base: "/blog/",
   site: "https://bingran-li.github.io/blog/",
   head: [
     ['meta', { name: 'google-site-verification', content: 'XSwq30RrSz3qsEb98KeDPw9PVqXha8FxZMexasVxEgo' }],
     // Open Graph
     ['meta', { property: 'og:title', content: 'Bingran Li - Academic Homepage' }],
-    ['meta', { property: 'og:description', content: 'Bingran Li — undergraduate researcher in mathematics and optimization at CUHK-Shenzhen.' }],
+    ['meta', { property: 'og:description', content: 'Bingran Li — Ph.D. student in Operations Research at Cornell University.' }],
     ['meta', { property: 'og:url', content: 'https://bingran-li.github.io/blog/' }],
     ['meta', { property: 'og:type', content: 'website' }],
     // Google Scholar friendly meta tags

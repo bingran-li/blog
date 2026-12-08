@@ -22,7 +22,7 @@ import { withBase } from 'vitepress'
     <p class="tagline">A thinker and a doer.</p>
     <p class="affiliation">
       First-year Ph.D. Student in Operations Research<br/>
-      Cornell Univeristy
+      Cornell University
     </p>
     <div class="profile-links">
       <a href="mailto:bingranli@link.cuhk.edu.cn" title="Email" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
@@ -42,10 +42,38 @@ Previous to [Cornell](https://www.cornell.edu/), I was an undergraduate student 
 
 I have also had the privilege of learning from Tiefeng Jiang (Stochastic Processes), [Yurii Nesterov](https://scholar.google.com/citations?user=DJ8Ep8YAAAAJ&hl=en) (Convex Optimization) and [Yinyu Ye](https://web.stanford.edu/~yyye/) (Optimization in AI) through their courses and research interactions.
 
+## Experience
+
+<div class="experience-list">
+  <div class="experience-item">
+    <img class="experience-emblem" :src="withBase('/cornell-seal.svg')" alt="Cornell University seal" loading="lazy" />
+    <div class="experience-details">
+      <div class="experience-heading">
+        <strong><a href="https://www.cornell.edu/">Cornell University</a></strong>
+        <span>Sep 2026 – Present</span>
+      </div>
+      <p>Ph.D. student in Operations Research.</p>
+    </div>
+  </div>
+  <div class="experience-item">
+    <img class="experience-emblem" :src="withBase('/cuhk-shenzhen-emblem.png')" alt="CUHK-Shenzhen emblem" loading="lazy" />
+    <div class="experience-details">
+      <div class="experience-heading">
+        <strong><a href="https://www.cuhk.edu.cn/en">The Chinese University of Hong Kong, Shenzhen</a></strong>
+        <span>Sep 2022 – Jun 2026</span>
+      </div>
+      <p>B.Sc. in Mathematics, First Class Honours.</p>
+    </div>
+  </div>
+</div>
+
 ## Research Interests
 
 <div class="research-keywords">
   <span>Optimization</span>
+  <span>Reinforcement Learning</span>
+  <span>Continual Learning</span>
+  <span>Experimental Design</span>
   <span>Mathematical Foundations of AI</span>
 </div>
 
