@@ -24,6 +24,13 @@
 }
 
 /* Site name in the nav: same serif and blue as the homepage name */
+/* Golden infinity snake next to the site title (brand/make_assets.py) */
+.VPNavBarTitle .logo {
+  height: 24px;
+  width: auto;
+  margin-right: 10px;
+}
+
 .VPNavBarTitle .title {
   font-family: var(--font-serif);
   font-size: 19px;
@@ -589,4 +596,28 @@
    and long pages (scrollbar) lay out at the same width and the sidebar does not jump */
 html {
   scrollbar-gutter: stable;
+}
+
+/* Brush version of the logo, closing the Inspiration page like a seal */
+.brand-seal {
+  margin: 64px auto 8px;
+  text-align: center;
+}
+.brand-seal img {
+  display: inline-block;
+  width: 240px;
+}
+.brand-seal .only-dark,
+.dark .brand-seal .only-light {
+  display: none;
+}
+.dark .brand-seal .only-dark {
+  display: inline-block;
+}
+.brand-seal figcaption {
+  margin-top: 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--vp-c-text-3);
 }

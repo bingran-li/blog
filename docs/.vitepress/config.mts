@@ -17,14 +17,22 @@ const customElements = [
 export default defineConfig({
   lang: 'en-US',
   title: "Bingran Li",
-  description: "Bingran Li is a Ph.D. student in Operations Research at Cornell University, working on optimization theory and mathematical foundations of machine learning.",
+  description: "Bingran Li is a Ph.D. student at Cornell University working on reinforcement learning.",
   base: "/blog/",
   site: "https://bingran-li.github.io/blog/",
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/blog/brand/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/blog/brand/favicon-64.png' }],
+    ['link', { rel: 'apple-touch-icon', href: '/blog/brand/apple-touch-icon.png' }],
     ['meta', { name: 'google-site-verification', content: 'XSwq30RrSz3qsEb98KeDPw9PVqXha8FxZMexasVxEgo' }],
     // Open Graph
     ['meta', { property: 'og:title', content: 'Bingran Li - Academic Homepage' }],
-    ['meta', { property: 'og:description', content: 'Bingran Li — Ph.D. student in Operations Research at Cornell University.' }],
+    ['meta', { property: 'og:description', content: 'Bingran Li — Ph.D. student at Cornell University, working on reinforcement learning.' }],
+    ['meta', { property: 'og:image', content: 'https://bingran-li.github.io/blog/brand/share-card.png' }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: 'https://bingran-li.github.io/blog/brand/share-card.png' }],
     ['meta', { property: 'og:url', content: 'https://bingran-li.github.io/blog/' }],
     ['meta', { property: 'og:type', content: 'website' }],
     // Google Scholar friendly meta tags
@@ -58,7 +66,7 @@ export default defineConfig({
   },
 
   themeConfig: {
-    //logo: ,
+    logo: { light: '/brand/logo.svg', dark: '/brand/logo-dark.svg', alt: '' },
     siteTitle: "Bingran Li",
     outlineTitle: "Content",
     outline: [1, 6],

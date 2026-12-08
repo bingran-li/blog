@@ -10,7 +10,7 @@ lastUpdated: false
 import { withBase } from 'vitepress'
 </script>
 
-# 📒 Working Papers and Publications
+# Working Papers and Publications
 
 <div class="pub-card pub-card--wide">
   <a class="pub-media" :href="withBase('/demos/adam/index.html')" target="_blank" title="Open the interactive demo">
