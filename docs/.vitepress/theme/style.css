@@ -282,7 +282,7 @@
 .compact-list .when {
   flex: none;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: var(--vp-c-text-3);
 }
 
@@ -693,7 +693,7 @@ html {
 }
 .academic-profile .now-date {
   margin-right: 8px;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   color: var(--vp-c-text-3);
 }
 
@@ -762,4 +762,11 @@ html {
 }
 .academic-profile li {
   line-height: 1.55; /* the homepage keeps its denser rhythm */
+}
+
+/* The default theme thins all text on macOS (font-smoothing: antialiased), which left the
+   serif's fine strokes faint. Let the system render at its normal weight. */
+body {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
 }

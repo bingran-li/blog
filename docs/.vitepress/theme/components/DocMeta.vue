@@ -37,7 +37,7 @@ const date = computed(() => {
 .doc-meta {
   margin: 0 0 12px;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 14px;
   color: var(--vp-c-text-3);
 }
 
