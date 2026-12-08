@@ -704,8 +704,6 @@ html {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
-  font-size: 0.95rem;
-  line-height: 1.7;
 }
 .vp-doc .bilingual p:first-child {
   margin-top: 0;
@@ -740,4 +738,15 @@ html {
   .VPDoc .aside-container {
     padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + var(--vp-doc-top-height, 0px) + 36px) !important;
   }
+}
+
+/* List items read at the same line height as paragraphs (theme default: 24px against 28px) */
+.vp-doc li {
+  line-height: 28px;
+}
+.vp-doc li + li {
+  margin-top: 4px; /* with the taller line, the theme's 8px gap made lists look loose */
+}
+.academic-profile li {
+  line-height: 1.55; /* the homepage keeps its denser rhythm */
 }
