@@ -1,0 +1,82 @@
+# 个人学术主页设计原则
+
+2026-12 首页改版时总结。下次改这个站，或给别的项目做主页时，可以直接照着用。
+
+## 参考对象
+
+| 主页 | 值得学的地方 |
+|---|---|
+| [Jon Barron](https://jonbarron.info/) | 每篇论文占一行：左边缩略图，右边依次是标题、作者（自己加粗）、斜体的会议和年份、`project / arXiv / code`，最后一句话说明。版心约 800px，字号小，行距紧 |
+| [Yinyu Ye](https://web.stanford.edu/~yyye/) | 研究方向写成"方向：代表作 A、B、C"，代表作直接在正文里链出去，不用标签 |
+| [Stephen Boyd — Books](https://web.stanford.edu/~boyd/books.html) | 书放封面：约 150px 的封面在左，书名、作者、出版社和年份在右 |
+| [Jürgen Schmidhuber](https://people.idsia.ch/~juergen/) | 约 110px 的缩略图和段落交替排列，正文里嵌大量链接，正文本身就是目录（密度上限，不必学到这个程度） |
+
+它们的共同点是：没有大留白，没有卡片、圆角标签、横幅、渐变或滚动动画。密度来自窄版心、小字号、紧行距，以及"缩略图加文字"的行式排版。
+
+## 版式
+
+- **单栏，正文宽 ≤ 800px。** 一行 65–90 个字符。1200px 宽的版心是最常见的错误。
+- **衬线正文用 17px**（衬线体同字号看起来比无衬线体小，16px 偏小），行高约 1.55，段落间距约 8px，节标题上方约 36px。
+- **两侧留白是版心窄带来的，不是浪费**：大屏幕上两边空着是正常的（Barron、Ye 都这样）。不要为了填满屏幕把版心拉宽，否则一行太长，读到行尾很难找回下一行开头。
+- **顶部**：左边是名字和两三行自我介绍，再加一行文字链接 `Email / GitHub / X / LinkedIn / arXiv`；照片放右边，约 170px。手机上照片移到名字上方。
+- **条目行**：缩略图放在固定的 16:9 框里（宽 192px，`object-fit: cover; object-position: top`），这样竖版的 PDF 首页和横版的 slides 能对齐。右边依次是标题（链接）、作者、斜体的出处和日期、`/` 分隔的链接行，最后可加一句话说明。
+- **论文的图要放大**：如果图本身就在讲结论（比如相图、轨迹），用 `pub-card--wide`，宽 360px、比例 2:1，图上的字才看得清。Talks & Notes 的封面只是用来认出是哪份材料，192px 就够了。
+- **没有缩略图的列表**（教育、助教）：每条一行，日期右对齐，用小号无衬线体。
+- **单篇笔记页（参考苏剑林的科学空间 kexue.fm）**：
+  - 没有左侧栏。正文栏和其他页面一样居中，宽 820px，切换页面时内容不移动。
+  - 右侧留白放一个侧栏：**上面是本分区的其他笔记，下面才是本文目录**（`theme/components/SectionNotes.vue`）。同一分区的笔记列表长度固定，放在最上面就不会因为某页有没有目录而上下跳动。
+  - 侧栏在屏幕宽度 ≥ 1260px 时显示（宽 180px）；更窄时所有页面一律不显示。**桌面端不使用 VitePress 的 "Content" 下拉条**：它只在有标题的页面出现，会让内容在页面之间上下跳动。
+  - 原则：页面之间切换时，任何元素都不应该因为内容不同而改变位置。
+  - 标题上方加一行元信息：`Notes · Updated <日期>`（`theme/components/DocMeta.vue`）。页面底部的 Updated at 和上一篇/下一篇链接去掉。
+  - 标题自动生成：Notes 和 Inspiration 下的页面一律用文件名（或 frontmatter 里的 `title`）当标题；其他页面如果第一行是 `# 标题` 就用它（`config.mts` 里的 `transformPageData`）。
+  - 实现时踩过的坑：CSS 选择器写 `.VPDoc .container > .content`，不要写 `.VPDoc .content`，后者会误伤目录栏里的 `.content`。右栏是绝对定位的，要加 `z-index`，否则会被全宽的正文盒子盖住，点不了。
+- **顶部导航进入的页面（Home、Publications、Inspiration、Notes）共用同一栏**：都用 `pageClass: academic-page`，关掉 sidebar 和 aside，正文居中、最宽 820px、起始高度相同，切换标签时内容不跳动。Notes 和 Inspiration 的首页没有侧边栏，所以要在页面里列出全部笔记的链接。单篇笔记页保留侧边栏和目录，作为阅读模式。
+- **板块顺序**：简介 → Research → Publications → Education → Talks & Notes → Teaching → Misc。
+- **只上过课的老师**放在 Education 对应学校下面，作为一行小字（"Also learned X from …"），不放进开头的简介。
+- **首页隐藏标题旁 hover 出现的 `#` 锚点**：改过标题字号或间距后，它和标题对不齐，首页也用不到。
+
+## 字体与颜色
+
+- **正文用衬线体**：Source Serif 4，通过 `@fontsource-variable/source-serif-4` 自托管。不要引 Google Fonts，国内打不开。
+- **导航、日期、链接行用无衬线体**（主题自带的 Inter）。两种字体就够了。
+- **导航栏左上角的站名**也用衬线体加普鲁士蓝，和首页名字一致。
+- **中文名用系统宋体**：`Songti SC` / `STSong` / `Noto Serif SC`，不下载中文字体，否则体积太大。
+- **颜色**：底色和正文颜色要中性，蓝色只用在标题和链接上，橙色只做点缀。
+  - 浅色模式：暖白纸色 `#FCFBF8` 配近黑 `#1B1B1A`。深色模式：中性灰黑 `#151514`。
+  - 标题用普鲁士蓝 `#003153`（深色模式 `#A9CBE8`），链接用 `#1B5E8A`（深色模式 `#8DB8E0`）。
+  - **全站统一**：所有页面（不只首页）的标题都是普鲁士蓝，h2 下面都有一条赭橙短横线，链接只变色、hover 时才加下划线（`style.css` 里的 `.vp-doc` 规则）。笔记的标题自动用文件名时，正文里原来的 `#` 标题降一级显示，避免出现两个一样大的标题。
+  - 改了 h2 的内边距之后，要把 VitePress 的 `.header-anchor` 的 `top` 归零，否则 hover 时出现的 `#` 会和标题错位。
+  - 赭橙 `#B8692A`（深色模式 `#E0954F`）只用在三处：中文名、作者列表里自己的名字、节标题下的短横线。不要再多用。
+  - 教训：底色、正文和链接全都用蓝的话，链接和正文分不清。原先的浅蓝底配深蓝字就有这个问题。
+- 链接平时不加下划线，hover 时才显示。
+
+## 文字（避免"人机感"）
+
+- 不写套话："My research interest focuses on…"、"I am very proud / fortunate / privileged to…"。直接写在做什么。
+- 不写口号和对仗：比如 "A thinker and a doer."、"X disciplines the mind; Y sets it free."。
+- **开头只写两句**：第一句写事实（我在哪、做什么），第二句写一个长期目标或观点。不解释概念，不论证。参考：Clare Lyle "I'm a research scientist at DeepMind, where I work on reinforcement learning and representation learning."；Shibhansh Dohare "...working on continual and reinforcement learning. My long-term research goal is to understand how our minds work."；Chris Olah "I work on reverse engineering artificial neural networks into human understandable algorithms."。越厉害的人写得越短，深度靠论文体现。
+- 不要照搬别人的招聘文案或宣言（比如某公司的 AGI 口号），要写自己的观点。
+- 不用 "Operations Research" 这类外行看不懂的头衔，先写问题。
+- 自我介绍要轻松、简短、自信，像跟人聊天时介绍自己，不要像在写申请文书。不要拿某一篇论文当自我介绍的主角，论文放在 Publications 里就够了。
+- 写具体的东西，不写抽象的东西。"why the algorithms we use to train neural networks work" 比 "through the lens of information, physics and computation" 好。
+- 导师和合作者直接写名字，不加感激的形容词。
+- 研究兴趣写成一个大问题（这里是"AGI 在 scaling 之外还缺什么"），再拆成几个具体方向：学习算法、持续学习与架构、强化学习与自我提升。不要写成一串互不相关的关键词。
+- 研究方向列表要和正文、论文对得上，不要放没有任何作品支撑的关键词。
+
+## 增加密度的真实来源
+
+内容少的时候，不靠排版去"撑"，而是把已有的东西摆出来：slides、读书会讲义、课程项目、报告，都可以放进 Talks & Notes，用 PDF 首页当封面。
+
+```sh
+# 生成封面缩略图（需要 poppler：brew install poppler）
+pdftoppm -f 1 -l 1 -singlefile -jpeg -jpegopt quality=82 -scale-to-x 480 -scale-to-y -1 docs/public/X.pdf docs/public/thumbs/X
+```
+
+不要把含成绩单的 PDF（如 `BingranLi_CV&TSR.pdf`）挂到首页。
+
+## 技术
+
+- 不需要换框架。VitePress（Vite + Vue）只负责把 Markdown 渲染成静态页面，样式全靠 CSS 控制。要做交互效果时，写成 Vue 组件嵌进 Markdown 即可。
+- 首页内容：`docs/index.md`。样式：`docs/.vitepress/theme/style.css`。字体在 `docs/.vitepress/theme/index.ts` 里引入。
+- CI 用 `pnpm install`（frozen lockfile），加依赖后必须同步更新 `pnpm-lock.yaml`。本地 `node_modules` 是用 npm 装的，pnpm 会报 store 冲突。做法是把 `package.json` 和 `pnpm-lock.yaml` 复制到一个临时目录，在那里运行 `pnpm add <pkg> --lockfile-only`，再把两个文件复制回来，然后在本地运行 `npm install`。
+- 花哨效果的原则：最多只做一个，而且要和研究内容相关（比如可交互的 loss landscape），不做通用的粒子背景或 3D 装饰。

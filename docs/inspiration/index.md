@@ -1,6 +1,16 @@
+---
+sidebar: false
+aside: false
+pageClass: academic-page
+lastUpdated: false
+---
+
 # 📒 Inspiration
 
 ![Oil painting](/oil_painting1.jpeg)
+
+- [Notes](/inspiration/Notes)
+- [《哲学的问题》](/inspiration/《哲学的问题》)
 
 ## Bingran's Meditations
 

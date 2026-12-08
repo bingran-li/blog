@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
-import { sidebar } from './sidebar';
+import fs from 'node:fs'
+import path from 'node:path'
 import mathjax3 from 'markdown-it-mathjax3'
 
 
@@ -15,7 +16,7 @@ const customElements = [
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   lang: 'en-US',
-  title: "Academic Homepage",
+  title: "Bingran Li",
   description: "Bingran Li is a Ph.D. student in Operations Research at Cornell University, working on optimization theory and mathematical foundations of machine learning.",
   base: "/blog/",
   site: "https://bingran-li.github.io/blog/",
@@ -33,6 +34,29 @@ export default defineConfig({
     hostname: 'https://bingran-li.github.io/blog/',
   },
 
+  // Note pages that do not open with a '# Title' line get one automatically:
+  // frontmatter `title` if set, otherwise the file name (rendered by theme/components/DocMeta.vue).
+  transformPageData(pageData, { siteConfig }) {
+    const fm = pageData.frontmatter
+    if (fm.layout === 'home' || fm.pageClass === 'academic-page') return
+    let src = ''
+    try {
+      src = fs.readFileSync(path.join(siteConfig.srcDir, pageData.relativePath), 'utf8')
+    } catch {
+      return
+    }
+    const body = src.replace(/^---\r?\n[\s\S]*?\r?\n---\s*\r?\n/, '')
+    const first = body.split(/\r?\n/).find((l) => l.trim() !== '') || ''
+    const name = fm.title || path.basename(pageData.relativePath, '.md')
+    const firstH1 = /^#\s/.test(first) ? first.replace(/^#\s+/, '').trim() : null
+    // In Notes / Inspiration the file name is the title (their first '#' is often a section, not a title);
+    // elsewhere a leading '# ...' line already is the title.
+    const inSection = /^(notes|inspiration)\//.test(pageData.relativePath)
+    if (firstH1 !== null && (!inSection || firstH1 === name)) return
+    fm.autoTitle = name
+    pageData.title = name
+  },
+
   themeConfig: {
     //logo: ,
     siteTitle: "Bingran Li",
@@ -45,7 +69,6 @@ export default defineConfig({
       { text: 'Inspiration', link: '/inspiration' },
       { text: 'Notes', link: '/notes' }
     ],
-    sidebar,
     socialLinks: [
       { icon: 'github', link: 'https://github.com/bingran-li' }
     ],

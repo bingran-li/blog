@@ -2,13 +2,21 @@
 import { h } from 'vue'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+import '@fontsource-variable/source-serif-4/opsz.css'
+import '@fontsource-variable/source-serif-4/opsz-italic.css'
 import './style.css'
+import SectionNotes from './components/SectionNotes.vue'
+import DocMeta from './components/DocMeta.vue'
 
 export default {
   extends: DefaultTheme,
   Layout: () => {
+    // https://vitepress.dev/guide/extending-default-theme#layout-slots
+    // No left sidebar: other notes are listed at the top of the right rail, above the outline,
+    // so their position never depends on whether a page has headings.
     return h(DefaultTheme.Layout, null, {
-      // https://vitepress.dev/guide/extending-default-theme#layout-slots
+      'aside-outline-before': () => h(SectionNotes),
+      'doc-before': () => h(DocMeta),
     })
   },
   enhanceApp({ app, router, siteData }) {

@@ -1,37 +1,70 @@
 /**
- * Customize default theme styling by overriding CSS variables:
- * https://github.com/vuejs/vitepress/blob/main/src/client/theme-default/styles/vars.css
+ * Site styles. Design notes for this site live in /DESIGN.md at the repo root.
+ * Default theme variables: https://github.com/vuejs/vitepress/blob/main/src/client/theme-default/styles/vars.css
  */
 
 /**
- * Light mode colors
+ * Typography: serif for reading, the theme's Inter for small UI and metadata.
+ * Source Serif 4 is self-hosted (@fontsource), so it also loads where Google Fonts is blocked.
  * -------------------------------------------------------------------------- */
 
 :root {
-  --vp-c-bg: #F5F9FD;
-  --vp-c-bg-soft: #E8F2FA;
-  --vp-c-bg-alt: #EDF4FA;
+  --font-serif: 'Source Serif 4 Variable', 'Source Serif Pro', Georgia, 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'PingFang SC', sans-serif;
+  --vp-font-family-base: var(--font-serif);
+}
+
+/* Navigation, search and sidebar stay in the sans face */
+.VPNav,
+.VPSidebar,
+.VPLocalNav,
+.VPDocAside,
+.VPFooter {
+  font-family: var(--font-sans);
+}
+
+/* Site name in the nav: same serif and blue as the homepage name */
+.VPNavBarTitle .title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+}
+
+/**
+ * Colors: warm paper and near-black ink. Prussian blue for headings and links,
+ * ochre for a few marks only (Chinese name, own name in author lists, heading bars).
+ * -------------------------------------------------------------------------- */
+
+:root {
+  --ochre: #B8692A;
+  --heading: #003153;
+
+  --vp-c-bg: #FCFBF8;
+  --vp-c-bg-soft: #F3F1EC;
+  --vp-c-bg-alt: #F7F5F0;
 
   --vp-c-default-1: var(--vp-c-gray-1);
   --vp-c-default-2: var(--vp-c-gray-2);
   --vp-c-default-3: var(--vp-c-gray-3);
   --vp-c-default-soft: var(--vp-c-gray-soft);
 
-  --vp-c-brand-1: #1C3A6B;
-  --vp-c-brand-2: #3A6EA8;
-  --vp-c-brand-3: #2A5490;
-  --vp-c-brand-soft: rgba(58,110,168,0.1);
+  --vp-c-brand-1: #1B5E8A;
+  --vp-c-brand-2: #003153;
+  --vp-c-brand-3: #1B5E8A;
+  --vp-c-brand-soft: rgba(0, 49, 83, 0.08);
 
   --vp-c-tip-1: var(--vp-c-brand-1);
   --vp-c-tip-2: var(--vp-c-brand-2);
   --vp-c-tip-3: var(--vp-c-brand-3);
   --vp-c-tip-soft: var(--vp-c-brand-soft);
 
-  --vp-c-text-1: #0B1E3D;
-  --vp-c-text-2: #1C3A6B;
-  --vp-c-text-3: #3A6EA8;
+  --vp-c-text-1: #1B1B1A;
+  --vp-c-text-2: #4D4C48;
+  --vp-c-text-3: #7A7873;
 
-  --vp-c-divider: rgba(28,58,107,0.15);
+  --vp-c-divider: rgba(0, 0, 0, 0.1);
 
   --vp-c-warning-1: var(--vp-c-yellow-1);
   --vp-c-warning-2: var(--vp-c-yellow-2);
@@ -44,30 +77,26 @@
   --vp-c-danger-soft: var(--vp-c-red-soft);
 }
 
-/**
- * Dark mode colors
- * -------------------------------------------------------------------------- */
-
 .dark {
-  --vp-c-bg: #0A1A33;
-  --vp-c-bg-soft: rgba(58,110,168,0.16);
-  --vp-c-bg-alt: #0D2040;
+  --ochre: #E0954F;
+  --heading: #A9CBE8;
 
-  --vp-c-brand-1: #7AADDA;
-  --vp-c-brand-2: #A8C8E8;
-  --vp-c-brand-3: #5A9BD5;
-  --vp-c-brand-soft: rgba(122,173,218,0.16);
+  --vp-c-bg: #151514;
+  --vp-c-bg-soft: #20201E;
+  --vp-c-bg-alt: #1A1A19;
 
-  --vp-c-text-1: #D4EAF7;
-  --vp-c-text-2: #A8C8E8;
-  --vp-c-text-3: #7AADDA;
+  --vp-c-brand-1: #8DB8E0;
+  --vp-c-brand-2: #A9CBE8;
+  --vp-c-brand-3: #6F9EC8;
+  --vp-c-brand-soft: rgba(141, 184, 224, 0.12);
 
-  --vp-c-divider: rgba(58,110,168,0.25);
-  --vp-c-border: rgba(58,110,168,0.35);
-  --vp-c-gutter: #0A1A33;
+  --vp-c-text-1: #E8E6E1;
+  --vp-c-text-2: #B4B1AA;
+  --vp-c-text-3: #8A8781;
 
-  --vp-nav-bg-color: rgba(13,32,64,0.92);
-  --vp-sidebar-bg-color: #0D2040;
+  --vp-c-divider: rgba(255, 255, 255, 0.1);
+  --vp-c-border: rgba(255, 255, 255, 0.16);
+  --vp-c-gutter: #151514;
 }
 
 /**
@@ -97,439 +126,467 @@
   --vp-custom-block-tip-code-bg: var(--vp-c-brand-soft);
 }
 
-/**
- * Component: Algolia
- * -------------------------------------------------------------------------- */
-
 .DocSearch {
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
-
-/**
- * Navbar backdrop blur
- * -------------------------------------------------------------------------- */
 
 .VPNav {
   backdrop-filter: blur(12px);
 }
 
 /**
- * Academic Homepage
+ * Homepage: one narrow column, dense rows, thumbnails on the left.
  * -------------------------------------------------------------------------- */
 
-/* Override VitePress doc layout container width for academic homepage */
- .academic-profile {
-  max-width: 1200px;
+.academic-page .VPDoc .container,
+.academic-page .VPDoc .content-container,
+.academic-page .VPDoc .container > .content {
+  max-width: none !important;
+}
+
+.academic-page .VPDoc .container > .content {
+  padding: 0 24px !important;
+}
+
+/* Every top-level page (Home, Publications, Inspiration, Notes) uses the same centered
+   820px column at the same height, so the content does not move when switching tabs */
+.academic-page .vp-doc {
+  max-width: 820px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding-top: 28px;
+}
+.academic-page .vp-doc h1 {
+  margin-top: 0;
 }
 
-/* Widen VitePress doc layout containers only on homepage */
-.academic-page .VPDoc:not(.has-sidebar) .container,
-.academic-page .VPDoc .container {
-  max-width: none !important;
+/* 'Updated at' and prev/next links live outside .vp-doc: put them on the same column */
+.academic-page .VPDocFooter {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.academic-page .VPDoc:not(.has-sidebar) .content-container,
-.academic-page .VPDoc .content-container {
-  max-width: none !important;
+.academic-profile {
+  max-width: 820px;
+  margin: 0 auto;
+  font-size: 17px;
+  line-height: 1.55;
 }
 
-.academic-page .VPDoc .content {
-  max-width: none !important;
-  padding: 0 48px !important;
+.academic-profile p {
+  margin: 8px 0;
+  line-height: 1.55;
 }
 
-/* Decorative banner strip — pure decoration, no content overlap */
-.banner-strip {
-  /* ---- Banner size: adjust height to control banner height ---- */
-  height: 30vh;
-  /* ---- Banner image: background-position controls which part of the image is visible ---- */
-  background: url('/oil_painting1.jpeg') no-repeat center 60% / 100% auto;
-  /* Break out of parent container to full viewport width */
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  /* Remove gap between navbar and banner */
-  margin-top: -48px;
-  padding-top: var(--vp-nav-height);
-  margin-bottom: 0;
-  position: relative;
-  z-index: 0;
+/* Links: colored, underlined only on hover */
+.academic-profile a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  font-weight: inherit;
+}
+.academic-profile a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-.VPNav {
-  position: sticky; /* default is already sticky in VitePress; harmless */
-  top: 0;
-  z-index: 50;
+/* Section headings: plain, no rule above, small gaps */
+.academic-profile h2 {
+  border-top: none;
+  margin: 36px 0 10px;
+  padding-top: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
-/* Gradient fade at bottom of banner */
-.banner-strip::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 80px;
-  pointer-events: none;
-}
-:root .banner-strip::after {
-  background: linear-gradient(to bottom, rgba(245,249,253,0) 0%, rgba(245,249,253,0.1) 80% , rgba(245,249,253,1.0) 100%);
-  pointer-events: none;
-  z-index: 0;
-}
-.dark .banner-strip::after {
-  background: linear-gradient(to bottom,rgba(13, 32, 64, 0) 0%,    /* 顶部轻透，保留图片感 */
-  rgba(13, 32, 64, 0.35) 55%,   /* 中部压暗保证文字可读 */
-  rgba(13, 32, 64, 1.0) 90%);
-}
-
-:root .banner-strip > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Also remove top padding from VPDoc content on academic page */
-.academic-page .VPDoc .content {
-  padding-top: 0 !important;
-}
-
-/* Profile Header: photo left, info right — sits below banner in normal flow */
+/* Header: text left, photo right */
 .profile-header {
   display: flex;
   align-items: flex-start;
   gap: 32px;
-  margin-bottom: 0px;
-  padding-top: 24px;
 }
 
-.profile-photo img {
-  width: 180px;
-  max-width: 100%;
-  height: auto;
-  border-radius: 12px;
-  object-fit: cover;
-}
-
-.profile-info h1 {
-  margin: 0 0 4px;
-  font-size: 1.8rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.profile-info .tagline {
-  margin: 0 0 8px;
-  font-size: 1.05rem;
-  font-style: italic;
-}
-:root .profile-info .tagline { color: #C9A227; }
-.dark .profile-info .tagline { color: #E8C87A; }
-
-.profile-info .affiliation {
-  margin: 0 0 12px;
-  font-size: 0.95rem;
-  color: var(--vp-c-text-2);
-  line-height: 1.5;
-}
-
-.profile-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.profile-links a {
-  display: inline-flex;
-  align-items: center;
-  color: var(--vp-c-text-2);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.profile-links a svg {
-  width: 20px;
-  height: 20px;
-  flex: none;
-}
-
-.profile-links a:hover {
-  color: var(--vp-c-brand-1);
-}
-
-.connect-note {
-  margin-top: 12px;
-  font-style: italic;
-  font-weight: 600;
-  color: #C9A227;
-}
-.dark .connect-note {
-  color: #E8C87A;
-}
-
-/* Section headings with gold underline accent */
-.academic-profile h2 {
-  border-top: none;
-  margin-top: 48px;
-  padding-bottom: 0.5rem;
-  position: relative;
-}
-.academic-profile h2::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 2rem;
-  height: 2px;
-  border-radius: 1px;
-}
-:root .academic-profile h2::after { background: #C9A227; }
-.dark .academic-profile h2::after { background: #E8C87A; }
-
-/* Education and experience */
-.experience-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.experience-item:last-child {
-  border-bottom: none;
-}
-
-.experience-emblem {
-  width: 72px;
-  height: 72px;
-  flex: none;
-  object-fit: contain;
-}
-
-.experience-details {
+.profile-info {
   flex: 1;
   min-width: 0;
 }
 
-.experience-heading {
+.profile-info h1 {
+  margin: 0 0 12px;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.cjk-name {
+  /* CJK glyphs sit lower than Latin capitals on a shared baseline: lift to match their visual center */
+  position: relative;
+  top: -0.15em;
+  margin-left: 6px;
+  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+  font-weight: 400;
+  font-size: 0.8em;
+}
+
+.profile-photo img {
+  width: 170px;
+  height: auto;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* Text links separated by slashes: Email / GitHub / X */
+.profile-links,
+.pub-links {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+.academic-profile .profile-links {
+  margin-top: 14px;
+}
+.profile-links a:not(:first-child)::before,
+.pub-links a:not(:first-child)::before {
+  content: '/';
+  display: inline-block;
+  margin: 0 8px;
+  color: var(--vp-c-text-3);
+  text-decoration: none;
+}
+
+/* Research directions: one line each, with representative work inline */
+.academic-profile ul.research-list,
+.academic-profile ul.compact-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.academic-profile ul.research-list li {
+  margin: 6px 0;
+}
+.academic-profile ul.compact-list li {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  line-height: 1.45;
+  gap: 16px;
+  margin: 4px 0;
 }
-
-.experience-heading span {
+.compact-list .when {
   flex: none;
-  font-size: 0.88rem;
-  color: var(--vp-c-text-2);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--vp-c-text-3);
 }
 
-.experience-details p {
-  margin: 5px 0 0;
-  color: var(--vp-c-text-2);
-}
+/**
+ * Entry rows: thumbnail left (fixed 16:9 box), title / authors / venue / links / one line right.
+ * Used for publications here and on /publications, and for talks & notes.
+ * -------------------------------------------------------------------------- */
 
-/* Publication Cards */
 .pub-card {
   display: flex;
+  align-items: flex-start;
   gap: 20px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.pub-card:last-child {
-  border-bottom: none;
-}
-
-.pub-card img {
-  width: 160px;
-  min-width: 160px;
-  height: auto;
-  max-height: 200px;
-  object-fit: contain;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
+  padding: 10px 0;
 }
 
 .pub-card .pub-media {
   display: block;
-  width: 420px;
-  min-width: 420px;
-  align-self: flex-start;
+  flex: none;
+  width: 192px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background: #fbfaf7;
 }
 
+.pub-card .pub-media img,
 .pub-card .pub-media video {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 1;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  background: #fbfaf7;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: top;
+}
+
+.pub-card .pub-media video {
+  object-fit: contain;
 }
 
 .pub-info {
   flex: 1;
+  min-width: 0;
+}
+
+.pub-info p {
+  margin: 0;
+}
+
+.academic-profile .pub-info p,
+.pub-info p {
+  margin: 0;
+  line-height: 1.45;
 }
 
 .pub-info .pub-title {
   font-weight: 600;
-  font-size: 1rem;
-  margin: 0 0 4px;
-  line-height: 1.4;
 }
 
-.pub-info .pub-authors {
-  font-size: 0.9rem;
-  color: var(--vp-c-text-2);
-  margin: 0 0 4px;
-}
-
+.pub-info .pub-authors,
 .pub-info .pub-venue {
-  font-size: 0.85rem;
-  color: var(--vp-c-text-3);
-  margin: 0 0 8px;
-  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--vp-c-text-2);
+}
+
+.pub-info .pub-desc {
+  margin-top: 4px;
+  font-size: 0.92rem;
+  color: var(--vp-c-text-1);
 }
 
 .pub-links {
-  display: flex;
-  gap: 6px;
+  display: block;
+  margin-top: 2px;
 }
 
 .pub-links a {
-  display: inline-block;
-  padding: 2px 10px;
-  font-size: 0.8rem;
-  border: 1px solid var(--vp-c-brand-1);
-  border-radius: 4px;
   color: var(--vp-c-brand-1);
   text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
 }
 
-.pub-links a:hover {
-  background-color: var(--vp-c-brand-1);
-  color: #fff;
-}
-
-/* Teaching list */
-.academic-profile ul.teaching-list {
-  list-style: none;
-  padding-left: 0;
-}
-
-.academic-profile ul.teaching-list li {
-  padding: 4px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
-}
-
-.academic-profile ul.teaching-list li:last-child {
-  border-bottom: none;
-}
-
-/* Research interests keywords */
-.research-keywords {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.research-keywords span {
-  display: inline-block;
-  padding: 4px 14px;
-  font-size: 0.88rem;
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  border-radius: 16px;
-}
-
-/* Publication figure: stack below the text on medium screens */
-@media (max-width: 900px) {
-  .pub-card {
-    flex-direction: column;
-  }
-
-  .pub-card .pub-media {
-    width: 100%;
-    max-width: 560px;
-    min-width: 0;
-  }
-}
-
-/* Responsive: mobile */
+/* Mobile */
 @media (max-width: 640px) {
-  .academic-page .VPDoc .content {
+  .academic-page .VPDoc .container > .content {
     padding: 0 16px !important;
   }
 
-  .academic-profile {
-    padding: 0 8px;
-  }
-
-  .banner-strip {
-    height: auto;
-    aspect-ratio: 6 / 1;
-    margin-top: -32px;
-    background-size: 100% auto;
-  }
-
   .profile-header {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    flex-direction: column-reverse;
+    gap: 16px;
   }
 
-  .profile-links {
-    justify-content: center;
-  }
-
-  .experience-heading {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .pub-card {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  .profile-photo img {
+    width: 120px;
   }
 
   .pub-card .pub-media {
-    width: 100%;
-    min-width: 0;
+    width: 120px;
   }
 
-  .pub-card img {
-    width: 100%;
-    max-width: 280px;
-    height: auto;
-  }
-
-  .pub-links {
-    justify-content: center;
+  .academic-profile ul.compact-list li {
+    flex-direction: column;
+    gap: 0;
   }
 }
 
-/* Section pages (Notes, Inspiration, ...): slimmer sidebar, wider reading column */
-:root {
-  --vp-sidebar-width: 232px;
+/**
+ * Layout for every doc page: one reading column (820px) centered at the same place on all pages,
+ * no left sidebar. On wide screens the outline + other notes sit in the right margin (as on kexue.fm),
+ * absolutely positioned so they never push the column sideways.
+ * -------------------------------------------------------------------------- */
+
+.vp-doc {
+  font-size: 17px;
+}
+
+.VPDoc .content-container {
+  max-width: 820px !important;
+  margin: 0 auto !important;
 }
 
 @media (min-width: 960px) {
-  .VPDoc.has-sidebar .container {
-    max-width: 1240px !important;
+  .VPDoc .container {
+    position: relative;
+    max-width: none !important;
   }
 
-  .VPDoc.has-sidebar .content-container {
-    max-width: 900px !important;
+  .VPDoc .container > .content {
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 24px 128px !important;
   }
 }
 
-@media (min-width: 1280px) {
-  .VPDoc.has-sidebar .aside {
-    max-width: 208px !important;
+.VPDoc .aside {
+  display: none !important;
+}
+
+/* Right rail: column half-width 410 + gap 24 + rail 180 fits from a 1260px viewport
+   (page side padding 16px). Narrower desktops hide it on every page alike. */
+@media (min-width: 1260px) {
+  .VPDoc {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
   }
+
+  .VPDoc .aside {
+    display: block !important;
+    position: absolute !important;
+    top: 0;
+    left: calc(50% + 434px);
+    z-index: 10; /* the full-width content box would otherwise sit on top and swallow clicks */
+    width: 180px;
+    max-width: 180px !important;
+    padding-left: 0 !important;
+  }
+
+  .VPDoc .aside-container,
+  .VPDoc .aside-curtain {
+    width: 180px !important;
+  }
+}
+
+/* VitePress shows a 'Content' bar under the nav only on pages that have headings, which makes
+   content jump between pages. On desktop the rail replaces it, so never show it there. */
+@media (min-width: 960px) {
+  .VPLocalNav {
+    display: none !important;
+  }
+}
+
+/* The date moved above the title (DocMeta); prev/next came from the old sidebar */
+.VPDocFooter .edit-info,
+.VPDocFooter .prev-next {
+  display: none;
+}
+
+/* Paper-white thumbnails are glaring on the dark background */
+.dark .pub-card .pub-media img {
+  filter: brightness(0.88);
+}
+
+/* Publications: the figure carries the result, so give it room (video is 2:1) */
+.pub-card--wide .pub-media {
+  width: 360px;
+  aspect-ratio: 2 / 1;
+}
+
+@media (max-width: 760px) {
+  .pub-card--wide {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pub-card--wide .pub-media {
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+/* Prussian-blue headings, ochre accents (used sparingly) */
+.academic-profile h1,
+.academic-profile h2 {
+  color: var(--heading);
+}
+.academic-profile h2::after {
+  content: '';
+  display: block;
+  width: 1.6rem;
+  height: 2px;
+  margin-top: 6px;
+  background: var(--ochre);
+}
+.academic-profile .cjk-name,
+.pub-authors strong {
+  color: var(--ochre);
+}
+
+/**
+ * Same typography and color use on every page (notes, inspiration, publications) as on the homepage:
+ * Prussian-blue headings, an ochre bar under h2, links colored but not underlined until hover.
+ * -------------------------------------------------------------------------- */
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.doc-auto-title {
+  color: var(--heading) !important;
+}
+
+.vp-doc h2 {
+  border-top: none;
+  margin: 40px 0 12px;
+  padding-top: 0;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* VitePress offsets the h2 anchor by its default 24px top padding, which we removed */
+.vp-doc h2 .header-anchor {
+  top: 0;
+}
+
+.vp-doc h2::after {
+  content: '';
+  display: block;
+  width: 1.6rem;
+  height: 2px;
+  margin-top: 6px;
+  background: var(--ochre);
+}
+
+/* When the page title is generated from the file name, the note's own '# ...' lines are really
+   top-level sections: keep them a step below the title */
+.doc-auto-title ~ .main .vp-doc h1 {
+  margin: 40px 0 12px;
+  font-size: 1.75rem;
+  line-height: 1.35;
+}
+
+.vp-doc h3 {
+  margin: 28px 0 8px;
+  font-size: 1.25rem;
+}
+
+.vp-doc a:not(.header-anchor) {
+  color: var(--vp-c-brand-1);
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.vp-doc a:not(.header-anchor):hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Callouts in the site palette instead of the default yellow */
+:root {
+  --vp-custom-block-warning-border: transparent;
+  --vp-custom-block-warning-text: var(--vp-c-text-1);
+  --vp-custom-block-warning-bg: rgba(184, 105, 42, 0.08);
+  --vp-custom-block-warning-code-bg: rgba(184, 105, 42, 0.12);
+}
+.dark {
+  --vp-custom-block-warning-bg: rgba(224, 149, 79, 0.1);
+  --vp-custom-block-warning-code-bg: rgba(224, 149, 79, 0.14);
+}
+
+.vp-doc h1 + .pub-card {
+  margin-top: 16px;
+}
+
+/* The hover '#' anchor does not line up with these headings; the homepage does not need it */
+.academic-profile .header-anchor {
+  display: none;
+}
+
+/* Dates sit on the same baseline as the entry text */
+.academic-profile ul.compact-list li {
+  align-items: baseline;
+}
+.compact-list .sub {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--vp-c-text-2);
+}
+
+/* Reserve the scrollbar's space on every page, so short pages (no scrollbar)
+   and long pages (scrollbar) lay out at the same width and the sidebar does not jump */
+html {
+  scrollbar-gutter: stable;
 }
