@@ -97,4 +97,10 @@ import { withBase } from 'vitepress'
 
 Beyond mathematics, I find deep resonance in [philosophy](/inspiration/《哲学的问题》#哲学在做什么) (Nietzsche, [Russell](/inspiration/《哲学的问题》), Zhuangzi), classical music (Bach, Gould, Lang Lang), psychology (Jung), and dance (old school Hip-Hop). I love mathematics for its certainty — it gives definite answers and sharpens my thinking. Philosophy, on the other hand, is what I practice every day: questioning, doubting, and seeking meaning in an uncertain world. Mathematics disciplines the mind; philosophy sets it free.
 
+<figure class="brand-seal">
+  <img class="only-light" loading="lazy" :src="withBase('/brand/snake-brush.svg')" alt="A golden snake coiled into an infinity sign">
+  <img class="only-dark" loading="lazy" :src="withBase('/brand/snake-brush-dark.svg')" alt="A golden snake coiled into an infinity sign">
+  <figcaption>“The snake that cannot shed its skin perishes. So do the spirits who are prevented from changing their opinions; they cease to be spirit.” — Nietzsche, <em>Daybreak</em> §573<br>不能蜕皮的蛇会灭亡。被阻止改变看法的心灵也一样：它们不再是心灵。——尼采《朝霞》第 573 节</figcaption>
+</figure>
+
 </div>

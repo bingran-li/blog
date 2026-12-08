@@ -17,13 +17,13 @@ const BOOKING = 'https://calendar.app.google/dL8s3eCKUx8m6LFA7'
   display: inline-flex;
   align-items: center;
   margin-left: 16px;
-  padding: 0 14px;
-  height: 32px;
+  padding: 0 12px;
+  height: 30px;
   border-radius: 6px;
   background: var(--heading);
   color: var(--vp-c-bg);
   font-family: var(--font-serif);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   white-space: nowrap;
   transition: opacity 0.2s;

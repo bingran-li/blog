@@ -34,5 +34,5 @@ import { withBase } from 'vitepress'
 <figure class="brand-seal">
   <img class="only-light" loading="lazy" :src="withBase('/brand/snake-brush.svg')" alt="A golden snake coiled into an infinity sign">
   <img class="only-dark" loading="lazy" :src="withBase('/brand/snake-brush-dark.svg')" alt="A golden snake coiled into an infinity sign">
-  <figcaption>“The snake that cannot shed its skin perishes.” — Nietzsche, <em>Daybreak</em> §573<br>不能蜕皮的蛇终将死亡。——尼采《朝霞》第 573 节</figcaption>
+  <figcaption>“A golden sun, with the serpent of knowledge around it.” — Nietzsche, <em>Thus Spoke Zarathustra</em>, “On the Gift-Giving Virtue”<br>一轮金色的太阳，围着它的是认识之蛇。——尼采《查拉图斯特拉如是说》·《论馈赠的美德》</figcaption>
 </figure>

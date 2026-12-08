@@ -24,14 +24,14 @@
 
 .VPNavBarTitle .title {
   font-family: var(--font-wordmark);
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.005em;
   color: var(--heading);
 }
 
 .VPNavBarTitle .logo {
-  height: 22px;
+  height: 19px;
   width: auto;
   margin: 0 10px 0 0;
 }
@@ -619,7 +619,9 @@ html {
   display: inline-block !important;
 }
 .brand-seal figcaption {
-  margin-top: 14px;
+  max-width: 600px;
+  margin: 14px auto 0;
+  text-wrap: balance;
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 1.7;
@@ -730,8 +732,18 @@ html {
 .site-footer {
   font-variation-settings: 'opsz' 20;
 }
+/* A low, quiet bar, as on company sites: 52px tall (theme: 64px), 14px text */
+:root {
+  --vp-nav-height: 52px;
+}
 .VPNavBarMenuLink {
-  font-size: 15px !important;
+  font-size: 14px !important;
+}
+@media (min-width: 768px) {
+  .VPNavBarSearch .DocSearch-Button {
+    height: 32px;
+    padding: 0 10px 0 12px;
+  }
 }
 @media (min-width: 1260px) {
   /* the right rail starts at the same, smaller distance below the nav (theme default: 48px) */
