@@ -24,7 +24,6 @@ import { withBase } from 'vitepress'
       <a href="https://github.com/bingran-li" target="_blank" rel="noopener">GitHub</a>
       <a href="https://x.com/BingranLI236364" target="_blank" rel="noopener">X</a>
       <a href="https://www.linkedin.com/in/bingran-li-6577ba305/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://arxiv.org/search/?query=Bingran+Li&searchtype=author" target="_blank" rel="noopener">arXiv</a>
     </p>
   </div>
   <div class="profile-photo">

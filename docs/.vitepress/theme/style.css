@@ -23,7 +23,7 @@
   font-family: var(--font-sans);
 }
 
-/* Wordmark: the name in a rounded geometric sans (as Sakana AI's), the golden snake after it */
+/* Wordmark: the golden snake, then the name in a rounded geometric sans (as Sakana AI's) */
 :root {
   --font-wordmark: 'Quicksand Variable', 'Quicksand', var(--font-sans);
 }
@@ -37,10 +37,9 @@
 }
 
 .VPNavBarTitle .logo {
-  order: 2;
   height: 22px;
   width: auto;
-  margin: 0 0 0 10px;
+  margin: 0 10px 0 0;
 }
 
 /**
@@ -648,15 +647,36 @@ html {
   mask: url('./assets/snake-mark.svg') center / contain no-repeat;
 }
 
-/* Section break: the snake as a fleuron instead of a rule */
+/* Section break: a short rule on each side of the snake, so it still reads as a divider */
 .vp-doc hr {
+  position: relative;
   height: 13px;
   margin: 40px auto;
   border: none;
+  background: none;
+  overflow: visible;
+}
+.vp-doc hr::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: var(--gold);
-  opacity: 0.85;
   -webkit-mask: url('./assets/snake-mark.svg') center / contain no-repeat;
   mask: url('./assets/snake-mark.svg') center / contain no-repeat;
+}
+.vp-doc hr::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 1px;
+  background: linear-gradient(to right,
+    transparent calc(50% - 104px), var(--gold) calc(50% - 104px),
+    var(--gold) calc(50% - 24px), transparent calc(50% - 24px),
+    transparent calc(50% + 24px), var(--gold) calc(50% + 24px),
+    var(--gold) calc(50% + 104px), transparent calc(50% + 104px));
+  opacity: 0.6;
 }
 
 /* Reusable inline snake (footer wordmark) */

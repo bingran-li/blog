@@ -4,11 +4,11 @@
 import { withBase } from 'vitepress'
 const year = new Date().getFullYear()
 const links = [
+  // same order as the homepage: email, code, then social media
   { text: 'Email', href: 'mailto:bl839@cornell.edu' },
+  { text: 'GitHub', href: 'https://github.com/bingran-li' },
   { text: 'X', href: 'https://x.com/BingranLI236364' },
   { text: 'LinkedIn', href: 'https://www.linkedin.com/in/bingran-li-6577ba305/' },
-  { text: 'GitHub', href: 'https://github.com/bingran-li' },
-  { text: 'arXiv', href: 'https://arxiv.org/search/?query=Bingran+Li&searchtype=author' },
 ]
 </script>
 
@@ -16,7 +16,7 @@ const links = [
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="left">
-        <a class="wordmark" :href="withBase('/')">Bingran Li<span class="snake-mark" aria-hidden="true"></span></a>
+        <a class="wordmark" :href="withBase('/')"><span class="snake-mark" aria-hidden="true"></span>Bingran Li</a>
         <span>Ithaca, NY</span>
         <span>© {{ year }} Bingran Li</span>
       </div>
@@ -65,7 +65,7 @@ const links = [
 .wordmark .snake-mark {
   width: 25px;
   height: 14px;
-  margin-left: 7px;
+  margin-right: 7px;
 }
 .right a {
   color: var(--vp-c-text-2);
