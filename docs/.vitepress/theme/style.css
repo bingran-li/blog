@@ -680,3 +680,38 @@ html {
   -webkit-mask: url('./assets/snake-mark.svg') center / contain no-repeat;
   mask: url('./assets/snake-mark.svg') center / contain no-repeat;
 }
+
+/* Tagline under the name, and the dated "Now" line */
+.academic-profile .tagline {
+  margin: -6px 0 12px;
+  font-style: italic;
+  color: var(--vp-c-text-2);
+}
+.academic-profile .now-date {
+  margin-right: 8px;
+  font-size: 0.82rem;
+  color: var(--vp-c-text-3);
+}
+
+/* Talks & notes: no thumbnails, one entry per line (title, then kind and one sentence) */
+.academic-profile ul.talk-list li {
+  margin: 0 0 10px;
+}
+
+/* Section index pages: the English and Chinese introductions side by side */
+.vp-doc .bilingual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.vp-doc .bilingual p:first-child {
+  margin-top: 0;
+}
+@media (max-width: 767px) {
+  .vp-doc .bilingual {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

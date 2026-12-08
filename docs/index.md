@@ -17,6 +17,7 @@ import { withBase } from 'vitepress'
 <div class="profile-header">
   <div class="profile-info">
     <h1>Bingran Li <span class="cjk-name">李炳然</span></h1>
+    <p class="tagline">A thinker and a doer.</p>
     <p>Hi! I'm a first-year Ph.D. student at <a href="https://www.cornell.edu/">Cornell</a>, working on reinforcement learning. I want agents that work like a great scientist or trader: building on strong priors while adapting quickly to a changing world. I work on the algorithms, architectures and environments that make this possible.</p>
     <p>Before Cornell, I studied mathematics at <a href="https://www.cuhk.edu.cn/en">CUHK-Shenzhen</a>, where I was advised by <a href="https://tomluo123.github.io/">Zhi-Quan (Tom) Luo</a> and <a href="https://ruoyus.github.io/">Ruoyu Sun</a>, and worked closely with <a href="https://zyushun.github.io/">Yushun Zhang</a>.</p>
     <p class="profile-links">
@@ -30,6 +31,10 @@ import { withBase } from 'vitepress'
     <img :src="withBase('/photo_cornell_2026_green-440.jpg')" alt="Bingran Li" />
   </div>
 </div>
+
+## Now
+
+<p class="now"><span class="now-date">Dec 2026</span> First year of the Ph.D. at Cornell, working on continual learning and memory in reinforcement learning. Big question ahead, always happy to connect: <a href="https://calendar.app.google/wfPPMdPoVxoMdNon6" target="_blank" rel="noopener">book a research chat</a>.</p>
 
 ## Research
 
@@ -56,6 +61,7 @@ import { withBase } from 'vitepress'
       <a href="https://arxiv.org/abs/2603.02092" target="_blank">arXiv</a>
       <a href="https://arxiv.org/pdf/2603.02092" target="_blank">PDF</a>
       <a :href="withBase('/demos/adam/index.html')" target="_blank">interactive demo</a>
+      <CopyBib id="zhang2026adam" />
     </div>
   </div>
 </div>
@@ -69,70 +75,15 @@ import { withBase } from 'vitepress'
 
 ## Talks & Notes
 
-<div class="pub-card">
-  <a class="pub-media" :href="withBase('/memory_slides_2025_11_29.pdf')" target="_blank"><img :src="withBase('/thumbs/memory_slides_2025_11_29.jpg')" alt="First slide" loading="lazy" /></a>
-  <div class="pub-info">
-    <p class="pub-title"><a :href="withBase('/memory_slides_2025_11_29.pdf')" target="_blank">Memory Problems in Sequence Modeling</a></p>
-    <p class="pub-venue"><em>Group meeting talk</em>, Nov 2025</p>
-    <p class="pub-desc">From softmax attention to linear attention via the kernel trick, and on to nested learning.</p>
-  </div>
-</div>
-
-<div class="pub-card">
-  <a class="pub-media" :href="withBase('/Analytic_Number_Theory_ReadingGroup_2025_2_11.pdf')" target="_blank"><img :src="withBase('/thumbs/Analytic_Number_Theory_ReadingGroup_2025_2_11.jpg')" alt="First slide" loading="lazy" /></a>
-  <div class="pub-info">
-    <p class="pub-title"><a :href="withBase('/Analytic_Number_Theory_ReadingGroup_2025_2_11.pdf')" target="_blank">Arithmetic Functions I: Elementary Theory</a></p>
-    <p class="pub-venue"><em>Analytic number theory reading group</em>, Feb 2025</p>
-    <p class="pub-desc">Based on A. J. Hildebrand's lecture notes on analytic number theory.</p>
-  </div>
-</div>
-
-<div class="pub-card">
-  <a class="pub-media" :href="withBase('/project6202.pdf')" target="_blank"><img :src="withBase('/thumbs/project6202.jpg')" alt="First page" loading="lazy" /></a>
-  <div class="pub-info">
-    <p class="pub-title"><a :href="withBase('/project6202.pdf')" target="_blank">Analyzing Non-diagonal Preconditioning Optimizers in Deep Learning</a></p>
-    <p class="pub-venue"><em>Course project, DDA6202 Optimization in Machine Learning</em>, Dec 2024</p>
-    <p class="pub-desc">Compares Adam-mini, Shampoo and SOAP on linear models, MLPs and Transformers, and proposes SOAP-mini.</p>
-  </div>
-</div>
-
-<div class="pub-card">
-  <a class="pub-media" :href="withBase('/concentration_2024_6_25.pdf')" target="_blank"><img :src="withBase('/thumbs/concentration_2024_6_25.jpg')" alt="First slide" loading="lazy" /></a>
-  <div class="pub-info">
-    <p class="pub-title"><a :href="withBase('/concentration_2024_6_25.pdf')" target="_blank">Concentration Inequalities: The Transportation Method</a></p>
-    <p class="pub-venue"><em>Concentration inequalities reading group</em>, Jun 2024</p>
-  </div>
-</div>
-
-<div class="pub-card">
-  <a class="pub-media" :href="withBase('/MertonProblem.pdf')" target="_blank"><img :src="withBase('/thumbs/MertonProblem.jpg')" alt="First page" loading="lazy" /></a>
-  <div class="pub-info">
-    <p class="pub-title"><a :href="withBase('/MertonProblem.pdf')" target="_blank">Market-based Value-at-Risk Constraints in Hedge Funds</a></p>
-    <p class="pub-venue"><em>Report</em></p>
-    <p class="pub-desc">A Merton-type problem: the optimal portfolio of a hedge fund manager with S-shaped utility under a market-based VaR constraint, via the martingale method.</p>
-  </div>
-</div>
-
-<div class="pub-card">
-  <a class="pub-media" :href="withBase('/midreportBingranLi.pdf')" target="_blank"><img :src="withBase('/thumbs/midreportBingranLi.jpg')" alt="First page" loading="lazy" /></a>
-  <div class="pub-info">
-    <p class="pub-title"><a :href="withBase('/midreportBingranLi.pdf')" target="_blank">The Maximum Number of Approximately Orthogonal Unit Vectors in ℝ<sup>d</sup></a></p>
-    <p class="pub-venue"><em>Report</em></p>
-    <div class="pub-links">
-      <a :href="withBase('/midreportBingranLi.pdf')" target="_blank">PDF</a>
-      <a :href="withBase('/notes/Probability in Combinatorics.html')">notes</a>
-    </div>
-  </div>
-</div>
-
-<div class="pub-card">
-  <a class="pub-media" :href="withBase('/slides_high_dim.pdf')" target="_blank"><img :src="withBase('/thumbs/slides_high_dim.jpg')" alt="First slide" loading="lazy" /></a>
-  <div class="pub-info">
-    <p class="pub-title"><a :href="withBase('/slides_high_dim.pdf')" target="_blank">High-Dimensional Space</a></p>
-    <p class="pub-venue"><em>Slides</em></p>
-    <p class="pub-desc">Based on Chapter 2 of Blum, Hopcroft and Kannan, <em>Foundations of Data Science</em>.</p>
-  </div>
-</div>
+<ul class="compact-list talk-list">
+  <li><span><a :href="withBase('/memory_slides_2025_11_29.pdf')" target="_blank">Memory Problems in Sequence Modeling</a><span class="sub"><em>Group meeting talk</em>. From softmax attention to linear attention via the kernel trick, and on to nested learning.</span></span> <span class="when">Nov 2025</span></li>
+  <li><span><a :href="withBase('/Analytic_Number_Theory_ReadingGroup_2025_2_11.pdf')" target="_blank">Arithmetic Functions I: Elementary Theory</a><span class="sub"><em>Analytic number theory reading group</em>. Based on A. J. Hildebrand's lecture notes on analytic number theory.</span></span> <span class="when">Feb 2025</span></li>
+  <li><span><a :href="withBase('/project6202.pdf')" target="_blank">Analyzing Non-diagonal Preconditioning Optimizers in Deep Learning</a><span class="sub"><em>Course project, DDA6202 Optimization in Machine Learning</em>. Compares Adam-mini, Shampoo and SOAP on linear models, MLPs and Transformers, and proposes SOAP-mini.</span></span> <span class="when">Dec 2024</span></li>
+  <li><span><a :href="withBase('/concentration_2024_6_25.pdf')" target="_blank">Concentration Inequalities: The Transportation Method</a><span class="sub"><em>Concentration inequalities reading group</em></span></span> <span class="when">Jun 2024</span></li>
+  <li><span><a :href="withBase('/MertonProblem.pdf')" target="_blank">Market-based Value-at-Risk Constraints in Hedge Funds</a><span class="sub"><em>Report</em>. A Merton-type problem: the optimal portfolio of a hedge fund manager with S-shaped utility under a market-based VaR constraint, via the martingale method.</span></span> <span class="when"></span></li>
+  <li><span><a :href="withBase('/midreportBingranLi.pdf')" target="_blank">The Maximum Number of Approximately Orthogonal Unit Vectors in ℝ<sup>d</sup></a><span class="sub"><em>Report</em> · <a :href="withBase('/notes/Probability in Combinatorics.html')">notes</a></span></span> <span class="when"></span></li>
+  <li><span><a :href="withBase('/slides_high_dim.pdf')" target="_blank">High-Dimensional Space</a><span class="sub"><em>Slides</em>. Based on Chapter 2 of Blum, Hopcroft and Kannan, <em>Foundations of Data Science</em>.</span></span> <span class="when"></span></li>
+</ul>
 
 ## Teaching
 

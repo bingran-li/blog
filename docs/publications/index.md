@@ -27,6 +27,7 @@ import { withBase } from 'vitepress'
       <a href="https://arxiv.org/abs/2603.02092" target="_blank">arXiv</a>
       <a href="https://arxiv.org/pdf/2603.02092" target="_blank">PDF</a>
       <a :href="withBase('/demos/adam/index.html')" target="_blank">interactive demo</a>
+      <CopyBib id="zhang2026adam" />
     </div>
   </div>
 </div>

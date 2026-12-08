@@ -1,3 +1,8 @@
+---
+cite:
+  year: 2025
+---
+
 #2025/11/1 [[JL lemma]]
 # Overview
 This algorithm incrementally approximates the square root of a covariance matrix **$Σ ∈ ℝ^{d×d}$** using low-rank updates and singular value decomposition (SVD). It avoids explicitly computing the inverse covariance or full matrix square roots, making it scalable for high-dimensional data. We try to use it to approximate **Adagrad**'s preconditioner.
