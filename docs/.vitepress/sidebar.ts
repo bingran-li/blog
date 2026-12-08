@@ -5,10 +5,6 @@ export const sidebar = {
       text: 'inspiration',
       items: [
         {
-          text: 'Notes',
-          link: '/inspiration/Notes'
-        },
-        {
           text: '《哲学的问题》',
           link: '/inspiration/《哲学的问题》'
         }
@@ -22,10 +18,6 @@ export const sidebar = {
         {
           text: '2024 Fall Archive',
           link: '/notes/2024 Fall Archive'
-        },
-        {
-          text: 'CS106B',
-          link: '/notes/CS106B'
         },
         {
           text: 'Computational Complexity',

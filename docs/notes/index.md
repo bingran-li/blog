@@ -8,7 +8,6 @@ lastUpdated: false
 # Notes
 
 - [2024 Fall Archive](/notes/2024%20Fall%20Archive)
-- [CS106B](/notes/CS106B)
 - [Computational Complexity](/notes/Computational%20Complexity)
 - [Incremental Approximation of Covariance Square Root](/notes/Incremental%20Approximation%20of%20Covariance%20Square%20Root)
 - [Memory Problems In AI](/notes/Memory%20Problems%20In%20AI)

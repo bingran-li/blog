@@ -13,7 +13,6 @@ import { withBase } from 'vitepress'
 
 ![Oil painting](/oil_painting1-web.jpg)
 
-- [Notes](/inspiration/Notes)
 - [《哲学的问题》](/inspiration/《哲学的问题》)
 
 ## Bingran's Meditations <span class="cjk-name">李炳然的沉思录</span>
