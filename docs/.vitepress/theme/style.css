@@ -770,3 +770,13 @@ body {
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
 }
+
+/* One link rule everywhere: no underline at rest, underline on hover
+   (the text above already does this; the footer, the meta line and the right rail only changed colour) */
+.site-footer .right a:hover,
+.doc-meta a:hover,
+.section-notes li a:hover,
+.VPDocAsideOutline .outline-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
