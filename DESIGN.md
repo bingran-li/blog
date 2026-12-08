@@ -53,7 +53,7 @@
 ## 字体与颜色
 
 - **正文用衬线体**：Source Serif 4，通过 `@fontsource-variable/source-serif-4` 自托管。不要引 Google Fonts，国内打不开。
-- **全站只用一种正文字体**：导航、搜索框、右侧栏、日期、页脚都用 Source Serif 4，和正文统一（它有光学尺寸轴，小字号也清楚）。另外只有字标用 Quicksand。Inter 不再被用到，也就不会下载。
+- **全站只用一种正文字体**：导航、搜索框、右侧栏、日期、页脚都用 Source Serif 4，和正文统一。导航和页脚把光学尺寸固定在 20（`font-variation-settings: 'opsz' 20`），导航字 15px：14px 时会自动切到说明文字的字形，偏宽、对比低，看起来发扁。另外只有字标用 Quicksand。Inter 不再被用到，也就不会下载。
 - **导航栏左上角的站名**也用衬线体加普鲁士蓝，和首页名字一致。
 - **中文名用系统宋体**：`Songti SC` / `STSong` / `Noto Serif SC`，不下载中文字体，否则体积太大。
 - **颜色**：底色和正文颜色要中性，蓝色只用在标题和链接上，金色只做点缀。普鲁士蓝和金是一对：蓝是文字，金是标志。
@@ -119,3 +119,6 @@ pdftoppm -f 1 -l 1 -singlefile -jpeg -jpegopt quality=82 -scale-to-x 480 -scale-
 - 首页内容：`docs/index.md`。样式：`docs/.vitepress/theme/style.css`。字体在 `docs/.vitepress/theme/index.ts` 里引入。
 - CI 用 `pnpm install`（frozen lockfile），加依赖后必须同步更新 `pnpm-lock.yaml`。本地 `node_modules` 是用 npm 装的，pnpm 会报 store 冲突。做法是把 `package.json` 和 `pnpm-lock.yaml` 复制到一个临时目录，在那里运行 `pnpm add <pkg> --lockfile-only`，再把两个文件复制回来，然后在本地运行 `npm install`。
 - 花哨效果的原则：最多只做一个，而且要和研究内容相关（比如可交互的 loss landscape），不做通用的粒子背景或 3D 装饰。
+
+- **链接色**：`#134F7C`，比原来的 `#1B5E8A` 深一档，不再显得淡；仍和标题的 `#003153` 拉开距离。
+- **页面顶部**：导航栏到第一行内容 36px（主题默认 48px，再加首页原来的 28px），右侧栏同步上移。

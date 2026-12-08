@@ -56,9 +56,10 @@
   --vp-c-default-3: var(--vp-c-gray-3);
   --vp-c-default-soft: var(--vp-c-gray-soft);
 
-  --vp-c-brand-1: #1B5E8A;
+  /* links: a deeper Prussian than before (#1B5E8A read as pale blue), still distinct from the #003153 headings */
+  --vp-c-brand-1: #134F7C;
   --vp-c-brand-2: #003153;
-  --vp-c-brand-3: #1B5E8A;
+  --vp-c-brand-3: #134F7C;
   --vp-c-brand-soft: rgba(0, 49, 83, 0.08);
 
   --vp-c-tip-1: var(--vp-c-brand-1);
@@ -160,7 +161,7 @@
 .academic-page .vp-doc {
   max-width: 820px;
   margin: 0 auto;
-  padding-top: 28px;
+  padding-top: 0;
 }
 .academic-page .vp-doc h1 {
   margin-top: 0;
@@ -713,5 +714,30 @@ html {
   .vp-doc .bilingual {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+}
+
+/* Less air between the nav bar and the first line of every page (theme default: 48px + 28px) */
+@media (min-width: 768px) {
+  .VPDoc {
+    padding-top: 36px !important;
+  }
+}
+
+/* Nav text: at 14px the serif's optical-size axis drops to its caption cut, which is wide
+   and low-contrast and reads as squashed. Use the text cut and one size up. */
+.VPNavBarMenuLink,
+.VPNavBarSearch .DocSearch-Button-Placeholder,
+.VPNavScreenMenuLink,
+.site-footer {
+  font-variation-settings: 'opsz' 20;
+}
+.VPNavBarMenuLink {
+  font-size: 15px !important;
+}
+@media (min-width: 1260px) {
+  /* the right rail starts at the same, smaller distance below the nav (theme default: 48px) */
+  .VPDoc .aside-container {
+    padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + var(--vp-doc-top-height, 0px) + 36px) !important;
   }
 }

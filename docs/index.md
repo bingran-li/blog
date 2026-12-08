@@ -34,7 +34,7 @@ import { withBase } from 'vitepress'
 
 ## Now
 
-<p class="now"><span class="now-date">Dec 2026</span> First year of the Ph.D. at Cornell, working on continual learning and memory in reinforcement learning. Big question ahead, always happy to connect: <a href="https://calendar.app.google/wfPPMdPoVxoMdNon6" target="_blank" rel="noopener">book a research chat</a>.</p>
+<p class="now"><span class="now-date">Dec 2026</span> First year of the Ph.D. at Cornell, working on reinforcement learning and continual learning. Big question ahead, always happy to connect: <a href="https://calendar.app.google/dL8s3eCKUx8m6LFA7" target="_blank" rel="noopener">book a research chat</a>.</p>
 
 ## Research
 

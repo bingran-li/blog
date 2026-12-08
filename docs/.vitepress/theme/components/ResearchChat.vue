@@ -2,7 +2,7 @@
 // Sakana AI has "Talk to our team"; this is the research version: a short call booked on
 // Google Calendar's appointment page (it collects name, email and a note, then books the slot).
 defineProps<{ screen?: boolean }>()
-const BOOKING = 'https://calendar.app.google/wfPPMdPoVxoMdNon6'
+const BOOKING = 'https://calendar.app.google/dL8s3eCKUx8m6LFA7'
 </script>
 
 <template>
