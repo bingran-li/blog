@@ -139,7 +139,9 @@
   --docsearch-primary-color: var(--vp-c-brand-1) !important;
 }
 
-.VPNav {
+/* Blur on the bar, not on .VPNav: a backdrop-filter makes .VPNav the containing block for
+   fixed children, which squeezed the mobile menu (.VPNavScreen) to nothing, so it never showed */
+.VPNavBar {
   backdrop-filter: blur(12px);
 }
 
