@@ -65,6 +65,10 @@ export default defineConfig({
     pageData.title = name
   },
 
+  // Don't download every linked note in the background: the right rail links to all notes,
+  // and prefetching them cost ~500 KB on each note page.
+  router: { prefetchLinks: false },
+
   themeConfig: {
     logo: { light: '/brand/logo.svg', dark: '/brand/logo-dark.svg', alt: '' },
     siteTitle: "Bingran Li",

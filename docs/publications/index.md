@@ -14,7 +14,7 @@ import { withBase } from 'vitepress'
 
 <div class="pub-card pub-card--wide">
   <a class="pub-media" :href="withBase('/demos/adam/index.html')" target="_blank" title="Open the interactive demo">
-    <video autoplay muted loop playsinline preload="metadata" :poster="withBase('/demos/adam/adam-phase-poster.png')" aria-label="Left: the (β₁, β₂) regions where the paper proves divergence (red) and convergence (blue). Right: Adam's trajectory for β₂ = 0.2 (diverges) and β₂ = 1 − 10⁻⁷ (converges). Opens the interactive demo.">
+    <video autoplay muted loop playsinline preload="metadata" :poster="withBase('/demos/adam/adam-phase-poster.jpg')" aria-label="Left: the (β₁, β₂) regions where the paper proves divergence (red) and convergence (blue). Right: Adam's trajectory for β₂ = 0.2 (diverges) and β₂ = 1 − 10⁻⁷ (converges). Opens the interactive demo.">
       <source :src="withBase('/demos/adam/adam-phase.mp4')" type="video/mp4" />
       <source :src="withBase('/demos/adam/adam-phase.webm')" type="video/webm" />
     </video>

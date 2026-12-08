@@ -73,11 +73,18 @@ GOLD,GOLD_DARK,GOLD_ICON='#A8832F','#D9B35A','#9A7726'
 save('logo.svg',f'<path fill="{GOLD}" fill-rule="evenodd" d="{d}"/>',tight)
 save('logo-dark.svg',f'<path fill="{GOLD_DARK}" fill-rule="evenodd" d="{d}"/>',tight)
 save('favicon.svg',f'<style>path{{fill:{GOLD_ICON}}}@media (prefers-color-scheme:dark){{path{{fill:{GOLD_DARK}}}}}</style><path fill-rule="evenodd" d="{d}"/>')
+def to_d_light(g):
+    """coarser outline for the ink-tone bands: 160 overlapping bands, so 0.1-unit precision is plenty"""
+    g=g.simplify(0.06,preserve_topology=True); ps=[g] if g.geom_type=='Polygon' else list(g.geoms); out=[]
+    for pg in ps:
+        for r in [pg.exterior,*pg.interiors]:
+            c=list(r.coords); out.append('M'+' '.join(f'{x:.1f} {y:.1f}' for x,y in c[:-1])+'Z')
+    return ''.join(out)
 def toned(gm,bs,light,dark):
     Gm=T(gm); out=''
     for p,tone in bs:
         q=T(p).intersection(Gm)
-        if not q.is_empty: out+=f'<path fill="{hexmix(light,dark,tone)}" d="{to_d(q)}"/>'
+        if not q.is_empty: out+=f'<path fill="{hexmix(light,dark,tone)}" d="{to_d_light(q)}"/>'
     return out
 save('snake-brush.svg',toned(geom_fb,bins_fb,'#D9B864','#7A5A12'),tight)
 save('snake-brush-dark.svg',toned(geom_fb,bins_fb,'#8F7032','#F2D58A'),tight)
