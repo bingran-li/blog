@@ -77,9 +77,6 @@ export default defineConfig({
       { text: 'Inspiration', link: '/inspiration' },
       { text: 'Notes', link: '/notes' }
     ],
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/bingran-li' }
-    ],
 
     footer: {
       copyright: `Copyright © ${new Date().getFullYear()} Bingran Li`
