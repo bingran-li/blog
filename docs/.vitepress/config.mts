@@ -97,11 +97,12 @@ export default defineConfig({
           root: {
             translations: {
               button: {
-                buttonText: 'Search',
-                buttonAriaLabel: 'Search',
+                // also the placeholder inside the search box
+                buttonText: 'Search notes & talks',
+                buttonAriaLabel: 'Search notes and talks',
               },
               modal: {
-                noResultsText: 'No results found',
+                noResultsText: 'Nothing found for',
                 resetButtonTitle: 'Clear',
                 footer: {
                   selectText: 'Select',

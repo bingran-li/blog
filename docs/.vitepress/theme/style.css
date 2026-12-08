@@ -4,23 +4,17 @@
  */
 
 /**
- * Typography: serif for reading, the theme's Inter for small UI and metadata.
+ * Typography: one serif everywhere (reading text, nav, search, rail, footer), so the
+ * interface and the text speak with one voice. Source Serif 4 has an optical-size axis,
+ * which keeps the small UI sizes crisp. The only other face is the wordmark (Quicksand).
  * Source Serif 4 is self-hosted (@fontsource), so it also loads where Google Fonts is blocked.
  * -------------------------------------------------------------------------- */
 
 :root {
   --font-serif: 'Source Serif 4 Variable', 'Source Serif Pro', Georgia, 'Songti SC', 'STSong', 'Noto Serif SC', serif;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'PingFang SC', sans-serif;
+  /* kept as a name for UI text; it is the same serif, so Inter is never downloaded */
+  --font-sans: var(--font-serif);
   --vp-font-family-base: var(--font-serif);
-}
-
-/* Navigation, search and sidebar stay in the sans face */
-.VPNav,
-.VPSidebar,
-.VPLocalNav,
-.VPDocAside,
-.VPFooter {
-  font-family: var(--font-sans);
 }
 
 /* Wordmark: the golden snake, then the name in a rounded geometric sans (as Sakana AI's) */

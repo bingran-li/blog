@@ -10,6 +10,7 @@ import SectionNotes from './components/SectionNotes.vue'
 import DocMeta from './components/DocMeta.vue'
 import SiteFooter from './components/SiteFooter.vue'
 import NotFound from './components/NotFound.vue'
+import ResearchChat from './components/ResearchChat.vue'
 
 export default {
   extends: DefaultTheme,
@@ -22,6 +23,8 @@ export default {
       'doc-before': () => h(DocMeta),
       'layout-bottom': () => h(SiteFooter),
       'not-found': () => h(NotFound),
+      'nav-bar-content-after': () => h(ResearchChat),
+      'nav-screen-content-after': () => h(ResearchChat, { screen: true }),
     })
   },
   enhanceApp({ app, router, siteData }) {
