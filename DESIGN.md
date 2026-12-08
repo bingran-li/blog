@@ -129,3 +129,4 @@ pdftoppm -f 1 -l 1 -singlefile -jpeg -jpegopt quality=82 -scale-to-x 480 -scale-
 - **字体渲染**：关掉主题默认的 `font-smoothing: antialiased`，让 Mac 按系统默认渲染，衬线字不再发虚。字重保持常规 400，没有加粗。
 - **日期**：列表右侧的日期和 Now 前的日期 0.9rem（约 14.4px），笔记顶上的"Updated…" 14px。比正文小一档，但不要再小。
 - **链接**：全站一个规则，平时无下划线，悬停出现下划线（正文、页脚、笔记顶部、右侧栏都一样）。导航栏菜单例外，悬停只变色，和公司网站一致。
+- **笔记排序**：学 Lilian Weng 和科学空间，按时间倒序，最新的在上面，日期在右边（"Nov 2025"）。日期取每篇 frontmatter 的 `created:`（Obsidian 自动写的字段）。目录页和右侧栏用同一份数据（`theme/sections.data.mts`），自动排序；新笔记只要写上 `created:` 就会排到正确位置。

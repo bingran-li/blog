@@ -3,24 +3,24 @@
 // Replaces the left sidebar, so the reading column stays where it is on every page.
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import { sidebar } from '../../sidebar'
+import { data as entries } from '../sections.data.mts'
 
 const { page } = useData()
 
-const current = computed(() => '/' + page.value.relativePath.replace(/\.md$/, ''))
-
+// the other notes in this section, newest first (same order as the section's index page)
 const section = computed(() => {
-  const key = Object.keys(sidebar).find((k) => current.value.startsWith(k))
-  if (!key) return null
-  const group = (sidebar as Record<string, { text: string; items: { text: string; link: string }[] }[]>)[key][0]
-  if (!group || group.items.length < 2) return null
+  const top = page.value.relativePath.split('/')[0]
+  if (top !== 'notes' && top !== 'inspiration') return null
+  const items = entries.filter((e) => e.section === top)
+  if (items.length < 2) return null
+  const here = '/' + page.value.relativePath.replace(/\.md$/, '.html')
   return {
-    title: group.text.charAt(0).toUpperCase() + group.text.slice(1),
-    index: withBase(key),
-    items: group.items.map((it) => ({
-      text: it.text,
-      href: withBase(it.link + '.html'),
-      active: it.link === current.value,
+    title: top === 'notes' ? 'Notes' : 'Inspiration',
+    index: withBase(`/${top}/`),
+    items: items.map((e) => ({
+      text: e.title,
+      href: withBase(e.url),
+      active: decodeURIComponent(e.url) === here,
     })),
   }
 })

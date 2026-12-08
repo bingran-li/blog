@@ -13,6 +13,7 @@ import NotFound from './components/NotFound.vue'
 import ResearchChat from './components/ResearchChat.vue'
 import NoteCite from './components/NoteCite.vue'
 import CopyBib from './components/CopyBib.vue'
+import NoteList from './components/NoteList.vue'
 
 export default {
   extends: DefaultTheme,
@@ -32,5 +33,6 @@ export default {
   },
   enhanceApp({ app }) {
     app.component('CopyBib', CopyBib)
+    app.component('NoteList', NoteList)
   }
 } satisfies Theme

@@ -1,6 +1,7 @@
 ---
 cite:
   year: 2025
+created: 2025-11-01
 ---
 
 #2025/11/1 [[JL lemma]]

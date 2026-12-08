@@ -7,12 +7,7 @@ lastUpdated: false
 
 # Notes
 
-- [2024 Fall Archive](/notes/2024%20Fall%20Archive)
-- [Computational Complexity](/notes/Computational%20Complexity)
-- [Incremental Approximation of Covariance Square Root](/notes/Incremental%20Approximation%20of%20Covariance%20Square%20Root)
-- [Memory Problems In AI](/notes/Memory%20Problems%20In%20AI)
-- [Probability in Combinatorics](/notes/Probability%20in%20Combinatorics)
-- [Resource](/notes/Resource)
+<NoteList section="notes" />
 
 ## Bingran's Meditations <span class="cjk-name">李炳然的沉思录</span>
 
