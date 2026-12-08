@@ -97,9 +97,8 @@ export default defineConfig({
           root: {
             translations: {
               button: {
-                // also the placeholder inside the search box
-                buttonText: 'Search notes & talks',
-                buttonAriaLabel: 'Search notes and talks',
+                buttonText: 'Search',
+                buttonAriaLabel: 'Search',
               },
               modal: {
                 noResultsText: 'Nothing found for',
