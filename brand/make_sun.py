@@ -54,7 +54,7 @@ def wash(colour, opacity, r_in=R_SUN, r_out=40.0):
             f'<circle cx="{CX}" cy="{CY}" r="{r_out}" fill="url(#wash)"/>')
 
 
-def rays(colour, n=24, r0=31.5, long=43.0, short=37.5, w=1.5, style=None, seed=0, live=False):
+def rays(colour, n=24, r0=31.5, long=43.0, short=37.5, w=1.5, style=None, seed=0, live=False, reach=1.0):
     # brush strokes: full width at the sun's rim, to a point outside.
     # style None: long and short alternate (regular). Otherwise lengths vary, like a hand-drawn sun:
     #   'free'   uneven lengths and widths, small jitter in angle
@@ -72,7 +72,7 @@ def rays(colour, n=24, r0=31.5, long=43.0, short=37.5, w=1.5, style=None, seed=0
             if style == 'rising':
                 up = -math.sin(t)                                    # +1 at the top, -1 at the bottom
                 ln = min(1.0, max(0.12, ln * (0.72 + 0.42 * up)))
-            r1 = r0 + 3.5 + ln * 13.0
+            r1 = r0 + reach * (3.5 + ln * 13.0)                    # reach: how far the rays go past the rim
             ww = w * (0.65 + 0.55 * ln)
         c, s = math.cos(t), math.sin(t)
         nx, ny = -s, c
@@ -102,9 +102,15 @@ def svg(vb, body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}">{body}</svg>\n'
 
 
-SEAL_VB = '0 6 100 88'
-# chosen: uneven rays, longer towards the top (a sun rising, pushing upward)
-RAYS = dict(style='rising', seed=11)
+# chosen: uneven rays, longer towards the top (a sun rising, pushing upward), and long:
+# 1.35 times the first draft, the same strength as the breathing seal
+RAYS = dict(style='rising', seed=11, reach=1.35)
+# the frame: the snake (x 3..97), the halo (r 40) and the tips of the rays, with a small margin
+_tips = [tuple(map(float, m)) for m in re.findall(r' L([\d.-]+),([\d.-]+) ', rays('#000', **RAYS))]
+_top = min([CY - 40] + [y for x, y in _tips]) - 1.5
+_bot = max([CY + 40] + [y for x, y in _tips]) + 1.5
+SEAL_VB = f'0 {_top:.1f} 100 {_bot - _top:.1f}'
+print('viewBox', SEAL_VB)
 (OUT / 'sun-seal.svg').write_text(svg(SEAL_VB,
     wash('#E3CD94', 0.8) + rays('#A8832F', **RAYS) + knockout('#FCFBF8') + place('snake-brush.svg')))
 (OUT / 'sun-seal-dark.svg').write_text(svg(SEAL_VB,
