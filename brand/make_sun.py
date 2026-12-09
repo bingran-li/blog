@@ -54,7 +54,7 @@ def wash(colour, opacity, r_in=R_SUN, r_out=40.0):
             f'<circle cx="{CX}" cy="{CY}" r="{r_out}" fill="url(#wash)"/>')
 
 
-def rays(colour, n=24, r0=31.5, long=43.0, short=37.5, w=1.5, style=None, seed=0, live=False, reach=1.0, base=3.5, span=13.0):
+def rays(colour, n=24, r0=31.5, long=43.0, short=37.5, w=1.5, style=None, seed=0, live=False, reach=1.0, base=3.5, span=13.0, sides=True):
     # brush strokes: full width at the sun's rim, to a point outside.
     # style None: long and short alternate (regular). Otherwise lengths vary, like a hand-drawn sun:
     #   'free'   uneven lengths and widths, small jitter in angle
@@ -76,6 +76,8 @@ def rays(colour, n=24, r0=31.5, long=43.0, short=37.5, w=1.5, style=None, seed=0
             ww = w * (0.65 + 0.55 * ln)
         c, s = math.cos(t), math.sin(t)
         nx, ny = -s, c
+        if not sides and abs(s) < 0.62:
+            continue   # none at the sides, where they would only poke out beside the loops, unevenly
         if live:
             # for the animated seal: each ray drawn along +x from its base and placed by a transform,
             # so CSS can scale it from the rim outward. Two wrappers: the idle wave and the breath multiply.
@@ -104,7 +106,7 @@ def svg(vb, body):
 
 # chosen: uneven rays, longer towards the top (a sun rising, pushing upward), and long:
 # 1.35 times the first draft, and more uneven: the short ones shorter, the long ones much longer
-RAYS = dict(style='rising', seed=11, reach=1.35, base=1.8, span=19.0)
+RAYS = dict(style='rising', seed=11, reach=1.35, base=1.8, span=19.0, sides=False)
 # the frame: the snake (x 3..97), the halo (r 40) and the tips of the rays, with a small margin
 _tips = [tuple(map(float, m)) for m in re.findall(r' L([\d.-]+),([\d.-]+) ', rays('#000', **RAYS))]
 _top = min([CY - 40] + [y for x, y in _tips]) - 1.5
