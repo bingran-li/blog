@@ -618,7 +618,7 @@ html {
 }
 /* The live seal (SunSeal.vue). At rest only the rays ripple round the sun; .breathing is one breath:
    in (halo, rays and snake all at their largest together, the rays in a wave from the top down both sides),
-   out (all drawn in, the rays almost gone), then back to rest. */
+   out (back to rest; the rays settle a little short first, no sharp turn). */
 .sun-seal {
   display: inline-block;
   width: 280px;
@@ -636,9 +636,9 @@ html {
 .sun-seal.breathing .halo { animation: sun-breath-halo 4.2s ease-in-out .4s both; }
 .sun-seal.breathing .coil { animation: sun-breath-coil 4.2s ease-in-out .4s both; }
 @keyframes sun-wave { 0%, 100% { transform: scaleX(.62); opacity: .7 } 50% { transform: scaleX(1.1); opacity: 1 } }
-@keyframes sun-breath-ray { 0%, 100% { transform: none } 40% { transform: translateX(2.8px) scaleX(1.35) } 75% { transform: translateX(-1.2px) scaleX(.35); opacity: .5 } }
-@keyframes sun-breath-halo { 0%, 100% { transform: none } 40% { transform: scale(1.12) } 75% { transform: scale(.88); opacity: .5 } }
-@keyframes sun-breath-coil { 0%, 100% { transform: none } 40% { transform: scale(1.035) } 75% { transform: scale(.985) } }
+@keyframes sun-breath-ray { 0%, 100% { transform: none } 45% { transform: translateX(2.8px) scaleX(1.35) } 80% { transform: scaleX(.85) } }
+@keyframes sun-breath-halo { 0%, 100% { transform: none } 45% { transform: scale(1.12) } }
+@keyframes sun-breath-coil { 0%, 100% { transform: none } 45% { transform: scale(1.035) } }
 @media (prefers-reduced-motion: reduce) {
   .sun-live * { animation: none !important; }
 }
