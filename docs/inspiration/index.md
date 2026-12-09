@@ -31,7 +31,6 @@ import { withBase } from 'vitepress'
 </div>
 
 <figure class="brand-seal sun">
-  <img class="only-light" loading="lazy" :src="withBase('/brand/sun-seal.svg')" alt="A golden snake coiled into an infinity sign, within and around a golden sun">
-  <img class="only-dark" loading="lazy" :src="withBase('/brand/sun-seal-dark.svg')" alt="A golden snake coiled into an infinity sign, within and around a golden sun">
-  <figcaption>“A golden sun, with the serpent of knowledge around it.” — Nietzsche, <em>Thus Spoke Zarathustra</em>, “On the Gift-Giving Virtue”<br>一轮金色的太阳，围着它的是认识之蛇。——尼采《查拉图斯特拉如是说》·《论馈赠的美德》</figcaption>
+  <SunSeal />
+  <figcaption>“A golden sun, with the serpent of knowledge around it.” — Nietzsche, <em>Thus Spoke Zarathustra</em>, “On the Gift-Giving Virtue”<br>一轮金色的太阳，围着它的是知识之蛇。——尼采《查拉图斯特拉如是说》·《论馈赠的美德》</figcaption>
 </figure>

@@ -6,6 +6,7 @@ Builds on the files make_assets.py writes to docs/public/brand/ and adds:
                                      (烘云托月: only its surroundings are washed in pale gold),
                                      brush rays leave its rim, and both loops of the snake reach
                                      out over the rim, so the snake is in the sun and coils round it.
+  sun-seal-live.svg / -dark          the same, grouped for animation (docs/.vitepress/theme/components/SunSeal.vue)
   sun-glow.svg                       the earlier variant: a glowing disc inside the empty loop.
 
 Run after make_assets.py:  python3 brand/make_sun.py   (standard library only)
@@ -53,7 +54,7 @@ def wash(colour, opacity, r_in=R_SUN, r_out=40.0):
             f'<circle cx="{CX}" cy="{CY}" r="{r_out}" fill="url(#wash)"/>')
 
 
-def rays(colour, n=24, r0=31.5, long=43.0, short=37.5, w=1.5, style=None, seed=0):
+def rays(colour, n=24, r0=31.5, long=43.0, short=37.5, w=1.5, style=None, seed=0, live=False):
     # brush strokes: full width at the sun's rim, to a point outside.
     # style None: long and short alternate (regular). Otherwise lengths vary, like a hand-drawn sun:
     #   'free'   uneven lengths and widths, small jitter in angle
@@ -75,6 +76,17 @@ def rays(colour, n=24, r0=31.5, long=43.0, short=37.5, w=1.5, style=None, seed=0
             ww = w * (0.65 + 0.55 * ln)
         c, s = math.cos(t), math.sin(t)
         nx, ny = -s, c
+        if live:
+            # for the animated seal: each ray drawn along +x from its base and placed by a transform,
+            # so CSS can scale it from the rim outward. Two wrappers: the idle wave and the breath multiply.
+            # --k: position round the sun, clockwise from the top (0..1); --d: distance from the top (0..1)
+            deg = math.degrees(t)
+            k = ((deg + 90) % 360) / 360
+            dtop = abs(((deg + 90) + 180) % 360 - 180) / 180
+            out.append(f'<g transform="translate({CX + r0 * c:.2f},{CY + r0 * s:.2f}) rotate({deg:.1f})">'
+                       f'<g class="rb" style="--d:{dtop:.3f}"><path class="rw" style="--k:{k:.3f}" '
+                       f'd="M0,{-ww / 2:.2f} L{r1 - r0:.2f},0 L0,{ww / 2:.2f}Z" fill="{colour}"/></g></g>')
+            continue
         out.append(f'<path d="M{CX + r0 * c + nx * ww / 2:.2f},{CY + r0 * s + ny * ww / 2:.2f} '
                    f'L{CX + r1 * c:.2f},{CY + r1 * s:.2f} '
                    f'L{CX + r0 * c - nx * ww / 2:.2f},{CY + r0 * s - ny * ww / 2:.2f}Z" fill="{colour}"/>')
@@ -98,10 +110,17 @@ RAYS = dict(style='rising', seed=11)
 (OUT / 'sun-seal-dark.svg').write_text(svg(SEAL_VB,
     wash('#8F7032', 0.55) + rays('#D9B35A', **RAYS) + knockout('#151514') + place('snake-brush-dark.svg')))
 
+# the live seal (SunSeal.vue animates it): the same picture, with groups for the halo, the rays and the snake
+for name, wash_args, ray_c, ko_c, snake in (('sun-seal-live.svg', ('#E3CD94', 0.8), '#A8832F', '#FCFBF8', 'snake-brush.svg'),
+                                             ('sun-seal-live-dark.svg', ('#8F7032', 0.55), '#D9B35A', '#151514', 'snake-brush-dark.svg')):
+    (OUT / name).write_text(svg(SEAL_VB,
+        f'<g class="halo">{wash(*wash_args)}</g><g class="rays">{rays(ray_c, live=True, **RAYS)}</g>'
+        f'<g class="coil">{knockout(ko_c)}{place(snake)}</g>'))
+
 glow = ('<defs><radialGradient id="g"><stop offset="0" stop-color="#F2D58A"/>'
         '<stop offset="0.7" stop-color="#C9A04A"/><stop offset="1" stop-color="#A8832F"/></radialGradient></defs>'
         + place('snake-ink.svg') + '<circle cx="70.1" cy="50" r="8.6" fill="url(#g)"/>')
 (OUT / 'sun-glow.svg').write_text(svg('3 22.99 94 54.01', glow))
 
-for f in ('sun-seal.svg', 'sun-seal-dark.svg', 'sun-glow.svg'):
+for f in ('sun-seal.svg', 'sun-seal-dark.svg', 'sun-seal-live.svg', 'sun-seal-live-dark.svg', 'sun-glow.svg'):
     print(f, (OUT / f).stat().st_size, 'bytes')

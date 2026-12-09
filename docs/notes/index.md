@@ -27,3 +27,8 @@ This space will be updated with my daily study notes, including but not limited 
 
 </div>
 </div>
+
+<figure class="brand-seal sun">
+  <SunSeal />
+  <figcaption>“A golden sun, with the serpent of knowledge around it.” — Nietzsche, <em>Thus Spoke Zarathustra</em>, “On the Gift-Giving Virtue”<br>一轮金色的太阳，围着它的是知识之蛇。——尼采《查拉图斯特拉如是说》·《论馈赠的美德》</figcaption>
+</figure>
