@@ -72,12 +72,14 @@ def rays(colour, n=24, r0=31.5, long=43.0, short=37.5, w=1.5, style=None, seed=0
             if style == 'rising':
                 up = -math.sin(t)                                    # +1 at the top, -1 at the bottom
                 ln = min(1.0, max(0.12, ln * (0.72 + 0.42 * up)))
+                if not sides and -0.8 < math.sin(t) < -0.4:
+                    ln = max(ln, 0.8)   # the two upper diagonals both long, so left and right balance
             r1 = r0 + reach * (base + ln * span)                    # base + span: shortest and longest past the rim
             ww = w * (0.65 + 0.55 * ln)
         c, s = math.cos(t), math.sin(t)
         nx, ny = -s, c
-        if not sides and abs(s) < 0.62:
-            continue   # none at the sides, where they would only poke out beside the loops, unevenly
+        if not sides and abs(s) < 0.4:
+            continue   # none level with the loops, where they would only poke out on one side; the diagonals stay
         if live:
             # for the animated seal: each ray drawn along +x from its base and placed by a transform,
             # so CSS can scale it from the rim outward. Two wrappers: the idle wave and the breath multiply.
