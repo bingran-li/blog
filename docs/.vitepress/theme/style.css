@@ -632,11 +632,13 @@ html {
 .sun-live .halo { transform-box: fill-box; transform-origin: center; }
 .sun-live .coil { transform-box: fill-box; transform-origin: center; } /* the snake's box is centred on the sun */
 .sun-live .rw { animation: sun-wave 4.8s ease-in-out infinite; animation-delay: calc(var(--k) * -4.8s); }
-.sun-seal.breathing .rb { animation: sun-breath-ray 4.2s ease-in-out both; animation-delay: calc(var(--d) * .8s); }
+.sun-seal.breathing .rb { animation: sun-breath-ray 4.2s ease-in-out both; animation-delay: calc(.25s + var(--d) * .3s); } /* the wave is centred on the halo's .4s */
+.sun-seal.breathing .rw { animation-play-state: paused; } /* the idle ripple holds still, so every ray follows the breath */
 .sun-seal.breathing .halo { animation: sun-breath-halo 4.2s ease-in-out .4s both; }
 .sun-seal.breathing .coil { animation: sun-breath-coil 4.2s ease-in-out .4s both; }
 @keyframes sun-wave { 0%, 100% { transform: scaleX(.62); opacity: .7 } 50% { transform: scaleX(1.1); opacity: 1 } }
-@keyframes sun-breath-ray { 0%, 100% { transform: none } 45% { transform: translateX(2.8px) scaleX(1.35) } 80% { transform: scaleX(.85) } }
+/* the rim moves out with the halo (r 31.5 x 1.12 = +3.8), and each ray grows longer and broader from there */
+@keyframes sun-breath-ray { 0%, 100% { transform: none } 45% { transform: translateX(3.8px) scale(1.5, 1.35) } 80% { transform: scaleX(.85) } }
 @keyframes sun-breath-halo { 0%, 100% { transform: none } 45% { transform: scale(1.12) } }
 @keyframes sun-breath-coil { 0%, 100% { transform: none } 45% { transform: scale(1.035) } }
 @media (prefers-reduced-motion: reduce) {

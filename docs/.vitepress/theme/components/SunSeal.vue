@@ -9,7 +9,7 @@ import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useData, withBase } from 'vitepress'
 
 const ALT = 'A golden snake coiled into an infinity sign, within and around a golden sun'
-const BREATH_MS = 5000 // the longest breath animation (4.2s + the wave's spread), see style.css
+const BREATH_MS = 4800 // the longest breath animation (4.2s + .55s delay), see style.css
 
 const { isDark } = useData()
 const root = ref<HTMLElement>()
