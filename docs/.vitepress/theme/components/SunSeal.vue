@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The golden snake coiled round the sun, alive.
-// At rest the snake and the sun are still and only the rays ripple round the sun.
+// At rest it is still, so the reader can read the text.
 // It breathes once when first seen, and again on hover or a click: the halo swells,
 // the rays shoot out in a wave from the top, and the coils widen with the sun.
 // The SVG is fetched only when the seal comes near the viewport; until then (and with
